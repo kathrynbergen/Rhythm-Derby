@@ -67,5 +67,7 @@ public class EndGameState : GameState
 
         endGameCanvas.enabled = true;
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
+        TempoManager tempoManager = Object.FindFirstObjectByType<TempoManager>();
+        if (tempoManager != null) tempoManager.StopMetronome();
     }
 }

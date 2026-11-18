@@ -60,6 +60,13 @@ public class TempoManager : MonoBehaviour
         metronomeStartTime = 0;
         if (audioSource != null) audioSource.Stop();
     }
+
+    public void StopMetronome()
+    {
+        StopAllCoroutines();
+        if (audioSource != null) audioSource.Stop();
+    }
+
     private IEnumerator beatInterval()
     {
         //always updates
