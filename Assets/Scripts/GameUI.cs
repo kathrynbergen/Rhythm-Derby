@@ -3,6 +3,7 @@ using UnityEngine;
 
 public static class GameUI
 {
+    // fix the merge conflict pls
     private static float ActiveAccuracyFontSize = 50f;
     private static float InactiveAccuracyFontSize = 35f;
     private static Color ActiveAccuracyColor = Color.white;

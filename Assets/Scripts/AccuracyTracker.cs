@@ -9,9 +9,9 @@ public class AccuracyTracker : MonoBehaviour
     // consideration for future: should they change based on BPM? if so, how significantly?
     // times are in seconds 
     private double goodHitInterval = 0.20; 
-    private double greatHitInterval = 0.10; 
-    
-    
+    private double greatHitInterval = 0.10;
+
+    [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
     public void DetermineAccuracy(double inputTime, double targetBeatTime)
     {
@@ -24,6 +24,7 @@ public class AccuracyTracker : MonoBehaviour
         if (timeToIntendedBeat < greatHitInterval)
         {
             accuracy = Accuracy.HomeRun;
+            crowd.StartWave();
             
         } else if (timeToIntendedBeat < goodHitInterval)
         {
