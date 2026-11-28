@@ -7,6 +7,7 @@ public class CrowdAnimate : MonoBehaviour
 {
     private bool isInWave = false;
     [SerializeField] private Transform[] crowdRowSprite = new Transform[40];
+    //maybe add crowd rumble if there's time
     
     public void StartWave()
     {
