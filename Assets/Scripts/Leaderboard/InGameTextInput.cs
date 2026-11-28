@@ -11,6 +11,8 @@ public class InGameTextInput : MonoBehaviour
         {
             return inputField.text;
         }
+        // addme - text underneath button  should display "enter input first before saving"
         return null;
+        
     }
 }

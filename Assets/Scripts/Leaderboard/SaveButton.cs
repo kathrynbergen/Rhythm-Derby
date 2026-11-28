@@ -8,8 +8,7 @@ public class SaveButton : MonoBehaviour
     {
         if (p2TextInput == null)
         {
-            Debug.Log("no input set");
-            // addme - text underneath button  should display "enter input first before saving"
+            Debug.Log("p2TextInput is null");
             return;
         }
 
