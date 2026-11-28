@@ -5,9 +5,115 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="11f69293-c17f-419f-8b85-14f81ee80122" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/shelf/Uncommitted_changes_before_Merge_at_10_2_26,_10_38 AM_[Changes]/shelved.patch" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/shelf/Uncommitted_changes_before_Merge_at_10_2_26__10_38AM__Changes_.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.XML" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.XML.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.dll" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/DOTween.dll.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.XML.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/DOTweenEditor.dll.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenIcon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenIcon.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenMiniIcon.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/DOTweenMiniIcon.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer_dark.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Footer_dark.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor/Imgs/Header.jpg.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleAudio.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleEPOOutline.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModulePhysics2D.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleSprite.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleSprite.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUI.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUIToolkit.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUIToolkit.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUnityVersion.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUnityVersion.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUtils.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Modules/DOTweenModuleUtils.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/readme.txt" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/readme.txt.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Resources/DOTweenSettings.asset.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/AnimationFlair.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/AnimationFlair/CrowdAnimate.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Scripts/AnimationFlair/CrowdAnimate.cs.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd1.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd1.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd10.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd10.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd11.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd11.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd12.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd12.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd13.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd13.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd14.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd14.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd15.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd15.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd16.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd16.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd17.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd17.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd18.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd18.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd19.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd19.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd2.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd2.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd20.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd20.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd3.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd3.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd4.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd4.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd5.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd5.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd6.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd6.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd7.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd7.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd8.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd8.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd9.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/CrowdSprites/Crowd9.png.meta" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Plugins/Demigiant/DOTween/Editor.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Game.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Game.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/StadiumBG.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/StadiumBG.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ball_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/ball_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/ball_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/ball_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_done_swing_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_done_swing_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_done_swing_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_done_swing_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_idle_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_idle_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_idle_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_idle_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_swinging_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_swinging_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/batter_swinging_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/batter_swinging_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_idle_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_idle_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_idle_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_idle_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_throw_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_throw_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_throw_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_throw_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_windup_temp.png" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_windup_temp.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Sprites/pitcher_windup_temp.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/OldPlaceholderSprites/pitcher_windup_temp.png.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/ProjectSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +123,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="SpriteBranch" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -35,9 +141,8 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Plugins/Demigiant.meta" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Game.unity" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scenes/Game.unity" root0="SKIP_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/Scripts/PitcherSpriteAnimator.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="false" />
   <component name="ProjectColorInfo">{
@@ -53,7 +158,7 @@
     &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;Merging master&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -133,6 +238,7 @@
       <workItem from="1791326458811" duration="43000" />
       <workItem from="1791326730852" duration="822000" />
       <workItem from="1793991766017" duration="7000" />
+      <workItem from="1795903713327" duration="12000" />
     </task>
     <task id="LOCAL-00001" summary="Added SFX">
       <option name="closed" value="true" />
@@ -150,7 +256,15 @@
       <option name="project" value="LOCAL" />
       <updated>1791326939668</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="DOTWEEN">
+      <option name="closed" value="true" />
+      <created>1795903606152</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1795903606152</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -179,7 +293,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Added SFX" />
     <MESSAGE value="Fixing up scenes" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixing up scenes" />
+    <MESSAGE value="DOTWEEN" />
+    <option name="LAST_COMMIT_MESSAGE" value="DOTWEEN" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
