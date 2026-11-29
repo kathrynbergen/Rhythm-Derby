@@ -47,11 +47,9 @@ public class PlayerData : MonoBehaviour
         playerTwoCurrentCombo = 0;
         playerOneMaxCombo = 0;
         playerTwoMaxCombo = 0;
-        GameUI.UpdatePlayerAccuracyDisplays(GetAccuracyPercent(playerOneAccuracyScore, playerOneInputCount), GetAccuracyPercent(playerTwoAccuracyScore, playerTwoInputCount));
-        GameUI.UpdatePitchingAndBattingAccuracyTextStyles(PlayerOneIsPitching);
+        GameUI.UpdateRoleAccuracyDisplays(PlayerOneIsPitching, GetAccuracyPercent(playerOneAccuracyScore, playerOneInputCount), GetAccuracyPercent(playerTwoAccuracyScore, playerTwoInputCount));
         GameUI.UpdateStrikesDisplay(inningStrikeCount);
-        GameUI.UpdateComboDisplay(true, 0);
-        GameUI.UpdateComboDisplay(false, 0);
+        GameUI.UpdateRoleComboDisplays(PlayerOneIsPitching, playerOneCurrentCombo, playerTwoCurrentCombo);
     }
     
     public void UpdateAccuracy(Accuracy accuracy)
@@ -111,9 +109,9 @@ public class PlayerData : MonoBehaviour
                 return;
         }
 
-        GameUI.UpdatePlayerAccuracyDisplay(batterIsPlayerOne, GetAccuracyPercent(batterIsPlayerOne ? playerOneAccuracyScore : playerTwoAccuracyScore, batterIsPlayerOne ? playerOneInputCount : playerTwoInputCount));
+        GameUI.UpdateBatterAccuracyDisplay(GetAccuracyPercent(batterIsPlayerOne ? playerOneAccuracyScore : playerTwoAccuracyScore, batterIsPlayerOne ? playerOneInputCount : playerTwoInputCount));
         int currentCombo = batterIsPlayerOne ? playerOneCurrentCombo : playerTwoCurrentCombo;
-        GameUI.UpdateComboDisplay(batterIsPlayerOne, currentCombo);
+        GameUI.UpdateComboDisplay(true, currentCombo);
     }
 
     private static int GetAccuracyPercent(float score, int inputCount)
@@ -169,7 +167,8 @@ public class PlayerData : MonoBehaviour
         PlayerOneIsPitching = !PlayerOneIsPitching;
         inningStrikeCount = 0;
         GameUI.UpdateStrikesDisplay(inningStrikeCount);
-        GameUI.UpdatePitchingAndBattingAccuracyTextStyles(PlayerOneIsPitching);
+        GameUI.UpdateRoleAccuracyDisplays(PlayerOneIsPitching, GetAccuracyPercent(playerOneAccuracyScore, playerOneInputCount), GetAccuracyPercent(playerTwoAccuracyScore, playerTwoInputCount));
+        GameUI.UpdateRoleComboDisplays(PlayerOneIsPitching, playerOneCurrentCombo, playerTwoCurrentCombo);
     }
     
 }

@@ -3,22 +3,16 @@ using UnityEngine;
 
 public static class GameUI
 {
-    // fix the merge conflict pls
-    private static float ActiveAccuracyFontSize = 50f;
-    private static float InactiveAccuracyFontSize = 35f;
-    private static Color ActiveAccuracyColor = Color.white;
-    private static Color InactiveAccuracyColor = Color.black;
-
-    public static void UpdateComboDisplay(bool playerOne, int combo)
+    public static void UpdateComboDisplay(bool batter, int combo)
     {
-        string objectName = playerOne ? "PlayerOneCombo-Text" : "PlayerTwoCombo-Text";
+        string objectName = batter ? "BatterCombo-Text" : "PitcherCombo-Text";
         TMP_Text text = FindText(objectName);
         if (text != null)
         {
             text.text = $"Combo: {combo}";
         }
     }
-    
+
     public static void UpdateInningDisplay(int inning)
     {
         TMP_Text text = FindText("CurrentInning-Text");
@@ -40,38 +34,34 @@ public static class GameUI
         }
     }
 
-    public static void UpdatePlayerAccuracyDisplay(bool playerOne, int accuracyPercent)
+    public static void UpdateBatterAccuracyDisplay(int accuracyPercent)
     {
-        string objectName = playerOne ? "PlayerOneAccuracy-Text" : "PlayerTwoAccuracy-Text";
-        TMP_Text text = FindText(objectName);
+        TMP_Text text = FindText("BatterAccuracy-Text");
         if (text != null)
         {
             text.text = $"Accuracy: {accuracyPercent}%";
-            SetTextStyle(text, true);
         }
     }
 
-    public static void UpdatePitchingAndBattingAccuracyTextStyles(bool playerOneIsPitching)
+    public static void UpdateRoleAccuracyDisplays(bool playerOneIsPitching, int playerOneAccuracyPercent, int playerTwoAccuracyPercent)
     {
-        TMP_Text playerOneAccuracyText = FindText("PlayerOneAccuracy-Text");
-        TMP_Text playerTwoAccuracyText = FindText("PlayerTwoAccuracy-Text");
-        TMP_Text playerOneComboText = FindText("PlayerOneCombo-Text");
-        TMP_Text playerTwoComboText = FindText("PlayerTwoCombo-Text");
-        if (playerOneAccuracyText != null) SetTextStyle(playerOneAccuracyText, !playerOneIsPitching);
-        if (playerTwoAccuracyText != null) SetTextStyle(playerTwoAccuracyText, playerOneIsPitching);
-        if (playerOneComboText != null) SetTextStyle(playerOneComboText, !playerOneIsPitching);
-        if (playerTwoComboText != null) SetTextStyle(playerTwoComboText, playerOneIsPitching);
+        int batterAccuracy = playerOneIsPitching ? playerTwoAccuracyPercent : playerOneAccuracyPercent; // batteraccuracy is player2accuracy if player1ispitching, else player1acc
+        int pitcherAccuracy = playerOneIsPitching ? playerOneAccuracyPercent : playerTwoAccuracyPercent;
+        TMP_Text batterText = FindText("BatterAccuracy-Text");
+        TMP_Text pitcherText = FindText("PitcherAccuracy-Text");
+        
+        if (batterText != null) batterText.text = $"Accuracy: {batterAccuracy}%";
+        if (pitcherText != null) pitcherText.text = $"Accuracy: {pitcherAccuracy}%";
     }
 
-    public static void UpdatePlayerAccuracyDisplays(int playerOneAccuracyPercent, int playerTwoAccuracyPercent)
+    public static void UpdateRoleComboDisplays(bool playerOneIsPitching, int playerOneCombo, int playerTwoCombo)
     {
-        UpdatePlayerAccuracyDisplay(true, playerOneAccuracyPercent);
-        UpdatePlayerAccuracyDisplay(false, playerTwoAccuracyPercent);
+        UpdateComboDisplay(true, playerOneIsPitching ? playerTwoCombo : playerOneCombo);
+        UpdateComboDisplay(false, playerOneIsPitching ? playerOneCombo : playerTwoCombo);
     }
 
-    public static void ShowFinalResults(int playerOneAccuracyPercent, int playerTwoAccuracyPercent,
-        int playerOneHighestCombo, int playerTwoHighestCombo,
-        bool playerOneHasHigherAccuracy, bool tied)
+
+    public static void ShowFinalResults(int playerOneAccuracyPercent, int playerTwoAccuracyPercent, int playerOneHighestCombo, int playerTwoHighestCombo, bool playerOneHasHigherAccuracy, bool tied)
     {
         TMP_Text winnerText = FindText("Winner-Text");
         if (winnerText != null)
@@ -102,9 +92,4 @@ public static class GameUI
         return null;
     }
 
-    private static void SetTextStyle(TMP_Text text, bool isBatting)
-    {
-        text.fontSize = isBatting ? ActiveAccuracyFontSize : InactiveAccuracyFontSize;
-        text.color = isBatting ? ActiveAccuracyColor : InactiveAccuracyColor;
-    }
 }
