@@ -26,6 +26,7 @@ public class PlayerInput : MonoBehaviour
         else // enter pause state
             GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
     }
+    
     // Player one always uses J. Which play J triggers depends on the current half.
     public void Pitch(InputAction.CallbackContext context)
     {
@@ -34,7 +35,11 @@ public class PlayerInput : MonoBehaviour
         PlayerData data = FindPlayerData();
         if (data == null) return;
 
-        if (data.PlayerOneIsPitching) StartPitch();
+        if (data.PlayerOneIsPitching)
+        {
+            StartPitch();
+            
+        }
         else StartSwing();
     }
     
