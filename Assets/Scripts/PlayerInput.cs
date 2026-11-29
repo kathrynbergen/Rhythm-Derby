@@ -54,20 +54,22 @@ public class PlayerInput : MonoBehaviour
     // Player one always uses J. Which play J triggers depends on the current half.
     public void Pitch(InputAction.CallbackContext context)
     {
-        if (!context.performed || InputsAreLocked() || !isPitcherAllowedInput) return;
+        if (!context.performed || InputsAreLocked()) return;
 
         PlayerData data = FindPlayerData();
         if (data == null) return;
 
         if (data.PlayerOneIsPitching)
         {
-            StartPitch();
+            if (!isPitcherAllowedInput) return;
             isPitcherAllowedInput = false;
+            StartPitch();
         }
         else
         {
-            StartSwing();
+            if (!isBatterAllowedInput) return;
             isBatterAllowedInput = false;
+            StartSwing();
         }
     }
     
@@ -89,20 +91,22 @@ public class PlayerInput : MonoBehaviour
     // Player two always uses F. Which play F triggers depends on the current half.
     public void Swing(InputAction.CallbackContext context)
     {
-        if (!context.performed || InputsAreLocked() || !isBatterAllowedInput) return;
+        if (!context.performed || InputsAreLocked()) return;
 
         PlayerData data = FindPlayerData();
         if (data == null) return;
 
         if (data.PlayerOneIsPitching)
         {
-            StartSwing();
+            if (!isBatterAllowedInput) return;
             isBatterAllowedInput = false;
+            StartSwing();
         }
         else
         {
-            StartPitch();
+            if (!isPitcherAllowedInput) return;
             isPitcherAllowedInput = false;
+            StartPitch();
         }
     }
 
@@ -120,7 +124,8 @@ public class PlayerInput : MonoBehaviour
     {
         double inputTime = tempoManager.GetSongTime();
         double targetTime = tempoManager.GetBeatTimeFromStart(targetSwingBeat);
-        accuracyTracker.DetermineAccuracy(inputTime, targetTime);
+        bool inningEnded = accuracyTracker.DetermineAccuracy(inputTime, targetTime);
+        if (inningEnded) return;
 
         int currentBeat = accuracySnapper.SnapToClosestBeat(inputTime);
         Batter.ChangeToDoneSwingingSprite();
