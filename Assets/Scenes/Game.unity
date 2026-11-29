@@ -3042,7 +3042,6 @@ GameObject:
   - component: {fileID: 561744764}
   - component: {fileID: 561744763}
   - component: {fileID: 561744765}
-  - component: {fileID: 561744766}
   m_Layer: 0
   m_Name: PlayerInput
   m_TagString: Untagged
@@ -3161,18 +3160,6 @@ MonoBehaviour:
   Batter: {fileID: 634590456}
   Ball: {fileID: 1026005145}
   accuracyTracker: {fileID: 702374558}
---- !u!114 &561744766
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 561744762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1ffa4432686b44868a44ac89b03743d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationStateMachine
 --- !u!1 &627594706
 GameObject:
   m_ObjectHideFlags: 0
