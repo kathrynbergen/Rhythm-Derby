@@ -13,7 +13,7 @@ public class AccuracyTracker : MonoBehaviour
 
     [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
-    public void DetermineAccuracy(double inputTime, double targetBeatTime)
+    public bool DetermineAccuracy(double inputTime, double targetBeatTime)
     {
         // determine how far they were to the intended beat
         double timeToIntendedBeat = Math.Abs(inputTime - targetBeatTime);
@@ -42,7 +42,10 @@ public class AccuracyTracker : MonoBehaviour
         {
             print("3 strikes!");
             GameManager.Instance.ChangeState(new EndGameState(GameManager.Instance));
+            return true;
         }
+
+        return false;
     }
     
 }
