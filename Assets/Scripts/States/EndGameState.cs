@@ -15,16 +15,16 @@ public class EndGameState : GameState
         
         bool inningComplete = !data.PlayerOneIsPitching; // player one pitches once per inning
         data.SwapSidesAndResetInning();
+        bool pitcherIsRed = !data.PlayerOneIsPitching;
         foreach (SpriteAnimator spriteAnimator in Object.FindObjectsByType<SpriteAnimator>(FindObjectsSortMode.None))
         {
-            //switch sides
             if (spriteAnimator is PitcherSpriteAnimator)
             {
-                spriteAnimator.SetColor(true);  // Pitcher becomes red
+                spriteAnimator.SetColor(pitcherIsRed);
             }
             else if (spriteAnimator is BatterSpriteAnimator)
             {
-                spriteAnimator.SetColor(false); // Batter becomes blue
+                spriteAnimator.SetColor(!pitcherIsRed);
             }
         }
         
