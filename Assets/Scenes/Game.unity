@@ -2552,6 +2552,7 @@ GameObject:
   - component: {fileID: 561744764}
   - component: {fileID: 561744763}
   - component: {fileID: 561744765}
+  - component: {fileID: 561744766}
   m_Layer: 0
   m_Name: PlayerInput
   m_TagString: Untagged
@@ -2670,6 +2671,18 @@ MonoBehaviour:
   Batter: {fileID: 634590456}
   Ball: {fileID: 1026005145}
   accuracyTracker: {fileID: 702374558}
+--- !u!114 &561744766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 561744762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f1ffa4432686b44868a44ac89b03743d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationStateMachine
 --- !u!1 &627594706
 GameObject:
   m_ObjectHideFlags: 0
@@ -2834,9 +2847,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BatterSpriteAnimator
   SpriteRenderer: {fileID: 634590457}
-  IdleSprite: {fileID: 21300000, guid: 3c4e79910d35c43bbbe024b60936520e, type: 3}
-  doneSwingingSprite: {fileID: 21300000, guid: ad00cb815300a4635acaa61b6a24e274, type: 3}
-  swingingSprite: {fileID: 21300000, guid: b8f07f3f8d28b4c0792ff06b903a2723, type: 3}
+  redIdleSprite: {fileID: 21300000, guid: 3c4e79910d35c43bbbe024b60936520e, type: 3}
+  blueIdleSprite: {fileID: 21300000, guid: c51d95980ffa143c8ba37d0b3cde283a, type: 3}
+  blueDoneSwingingSprite: {fileID: 21300000, guid: 2901fe8637bd8422ca3324d7b46cd19c, type: 3}
+  blueSwingingSprite: {fileID: 21300000, guid: 9890759cc4fbd4eb3a78506ebfe5c120, type: 3}
+  redDoneSwingingSprite: {fileID: 21300000, guid: ad00cb815300a4635acaa61b6a24e274, type: 3}
+  redSwingingSprite: {fileID: 21300000, guid: b8f07f3f8d28b4c0792ff06b903a2723, type: 3}
 --- !u!212 &634590457
 SpriteRenderer:
   serializedVersion: 2
@@ -2905,7 +2921,7 @@ Transform:
   m_GameObject: {fileID: 634590455}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.2, y: 0, z: 0}
+  m_LocalPosition: {x: -7.2, y: -1.5, z: 0}
   m_LocalScale: {x: 1.02, y: 1.02, z: 1.02}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -3981,7 +3997,7 @@ Transform:
   m_GameObject: {fileID: 1026005142}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.2, y: 0, z: 0}
+  m_LocalPosition: {x: 0.2, y: -1.2, z: 0}
   m_LocalScale: {x: 1.7, y: 1, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6065,9 +6081,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PitcherSpriteAnimator
   SpriteRenderer: {fileID: 1494790735}
-  IdleSprite: {fileID: 21300000, guid: 21c4c29d5d19a406aaea48975e4aedd6, type: 3}
-  windupSprite: {fileID: 21300000, guid: c10690568b81640da999064d9d008e51, type: 3}
-  throwingSprite: {fileID: 21300000, guid: f0f64ad03d76645b2b6bff81a6ddf3f8, type: 3}
+  redIdleSprite: {fileID: 21300000, guid: 8b3ab4361249049908aec60c5b7c7ac6, type: 3}
+  blueIdleSprite: {fileID: 21300000, guid: 21c4c29d5d19a406aaea48975e4aedd6, type: 3}
+  redWindupSprite: {fileID: 21300000, guid: aab3f987adc844bd38ffc12faa907ad9, type: 3}
+  redThrowingSprite: {fileID: 21300000, guid: 0266d2e78eff94cad9a64e6ed2b6c547, type: 3}
+  blueWindupSprite: {fileID: 21300000, guid: c10690568b81640da999064d9d008e51, type: 3}
+  blueThrowingSprite: {fileID: 21300000, guid: f0f64ad03d76645b2b6bff81a6ddf3f8, type: 3}
 --- !u!4 &1494790737
 Transform:
   m_ObjectHideFlags: 0
@@ -6077,7 +6096,7 @@ Transform:
   m_GameObject: {fileID: 1494790734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.2, y: 0, z: 0}
+  m_LocalPosition: {x: 7.2, y: -1.1, z: 0}
   m_LocalScale: {x: 1.01, y: 1.01, z: 1.01}
   m_ConstrainProportionsScale: 1
   m_Children: []

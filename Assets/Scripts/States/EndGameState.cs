@@ -1,4 +1,6 @@
 using UnityEngine;
+using System.Collections;
+
 
 public class EndGameState : GameState
 {
@@ -15,7 +17,22 @@ public class EndGameState : GameState
         data.SwapSidesAndResetInning();
         foreach (SpriteAnimator spriteAnimator in Object.FindObjectsByType<SpriteAnimator>(FindObjectsSortMode.None))
         {
-            spriteAnimator.SwapSides();
+            //switch sides
+            if (spriteAnimator is PitcherSpriteAnimator)
+            {
+                spriteAnimator.SetColor(true);  // Pitcher becomes red
+            }
+            else if (spriteAnimator is BatterSpriteAnimator)
+            {
+                spriteAnimator.SetColor(false); // Batter becomes blue
+            }
+        }
+        
+        PlayerInput playerInput = Object.FindFirstObjectByType<PlayerInput>();
+
+        if (playerInput != null)
+        {
+            playerInput.ResetPlayers();
         }
 
         if (popupManager == null) popupManager = Object.FindFirstObjectByType<PopupManager>();
@@ -29,6 +46,7 @@ public class EndGameState : GameState
         }
 
         Debug.Log("Three strikes. Swapping sides.");
+        
         gameManager.ChangeState(gameManager.PlayingState);
     }
 

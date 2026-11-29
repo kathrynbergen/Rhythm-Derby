@@ -2,16 +2,34 @@ using UnityEngine;
 
 public class BatterSpriteAnimator : SpriteAnimator
 {
-    [SerializeField] private Sprite doneSwingingSprite;
-    [SerializeField] private Sprite swingingSprite;
+    [SerializeField] private Sprite blueDoneSwingingSprite;
+    [SerializeField] private Sprite blueSwingingSprite;
+    [SerializeField] private Sprite redDoneSwingingSprite;
+    [SerializeField] private Sprite redSwingingSprite;
     
     public void ChangeToSwingingSprite()
     {
-        SpriteRenderer.sprite = swingingSprite;
+        if (isRed)
+        {
+            SpriteRenderer.sprite = redSwingingSprite;
+        }
+        else
+        {
+            SpriteRenderer.sprite = blueSwingingSprite;
+        }
     }
     
     public void ChangeToDoneSwingingSprite()
     {
-        SpriteRenderer.sprite = doneSwingingSprite;
+        if (isRed)
+        {
+            SpriteRenderer.sprite = redDoneSwingingSprite;
+        }
+        else
+        {
+            SpriteRenderer.sprite = blueDoneSwingingSprite;
+        }
     }
+    
+
 }

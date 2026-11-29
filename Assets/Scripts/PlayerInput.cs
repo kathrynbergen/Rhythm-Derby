@@ -10,12 +10,20 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private BatterSpriteAnimator Batter;
     [SerializeField] private BallAnimator Ball;
     [SerializeField] private AccuracyTracker accuracyTracker;
-    
+
+    private bool isPitcherAllowedInput = true;
+    private bool isBatterAllowedInput = true;
     private int[] beatPattern;
 
     private int targetPitchBeat = -1; // Intended pitch beat - for snapping
     private int targetSwingBeat = -1;
 
+    public void InitializeSpriteColors()
+    {
+        Pitcher.SetColor(false); // Right-side pitcher starts blue
+        Batter.SetColor(true);   // Left-side batter starts red
+    }
+    
     public void Pause(InputAction.CallbackContext context)
     {
         if (!context.performed || GameManager.Instance == null)
@@ -27,10 +35,26 @@ public class PlayerInput : MonoBehaviour
             GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
     }
     
+    public void ResetPlayers()
+    {
+        StopAllCoroutines();
+
+        isPitcherAllowedInput = true;
+        isBatterAllowedInput = true;
+
+        targetPitchBeat = -1;
+        targetSwingBeat = -1;
+
+        beatPattern = null;
+        
+        Pitcher.ChangeToIdleSprite();
+        Batter.ChangeToIdleSprite();
+    }
+    
     // Player one always uses J. Which play J triggers depends on the current half.
     public void Pitch(InputAction.CallbackContext context)
     {
-        if (!context.performed || InputsAreLocked()) return;
+        if (!context.performed || InputsAreLocked() || !isPitcherAllowedInput) return;
 
         PlayerData data = FindPlayerData();
         if (data == null) return;
@@ -38,21 +62,26 @@ public class PlayerInput : MonoBehaviour
         if (data.PlayerOneIsPitching)
         {
             StartPitch();
-            
+            isPitcherAllowedInput = false;
         }
-        else StartSwing();
+        else
+        {
+            StartSwing();
+            isBatterAllowedInput = false;
+        }
     }
     
     // can eventually take a parameter for the input type (ex. pressing j vs k correlates to pattern 1 vs 2)
     // from the player to determine which beat pattern should be returned
     private int[] determinePitcherBeatPattern(int currentBeat)
     {
-        int [] beatPattern = new int[3];
+        int [] beatPattern = new int[4];
         
         //pattern 1: one beat to pitch, one beat to react
         beatPattern[0] = currentBeat; // windup
         beatPattern[1] = currentBeat + 1; // throw (batter hits here)
         beatPattern[2] = currentBeat + 2; // back to idle
+        beatPattern[3] = currentBeat + 3; //can input again
         
         return beatPattern;
     }
@@ -60,13 +89,21 @@ public class PlayerInput : MonoBehaviour
     // Player two always uses F. Which play F triggers depends on the current half.
     public void Swing(InputAction.CallbackContext context)
     {
-        if (!context.performed || InputsAreLocked()) return;
+        if (!context.performed || InputsAreLocked() || !isBatterAllowedInput) return;
 
         PlayerData data = FindPlayerData();
         if (data == null) return;
 
-        if (data.PlayerOneIsPitching) StartSwing();
-        else StartPitch();
+        if (data.PlayerOneIsPitching)
+        {
+            StartSwing();
+            isBatterAllowedInput = false;
+        }
+        else
+        {
+            StartPitch();
+            isPitcherAllowedInput = false;
+        }
     }
 
     private void StartPitch()
@@ -76,7 +113,7 @@ public class PlayerInput : MonoBehaviour
 
         beatPattern = determinePitcherBeatPattern(currentBeat);
         targetSwingBeat = beatPattern[1];
-        StartCoroutine(AnimatePitch(beatPattern[0], beatPattern[1], beatPattern[2]));
+        StartCoroutine(AnimatePitch(beatPattern[0], beatPattern[1], beatPattern[2], beatPattern[3]));
     }
 
     private void StartSwing()
@@ -87,7 +124,7 @@ public class PlayerInput : MonoBehaviour
 
         int currentBeat = accuracySnapper.SnapToClosestBeat(inputTime);
         Batter.ChangeToDoneSwingingSprite();
-        StartCoroutine(AnimateSwing(currentBeat, currentBeat + 1));
+        StartCoroutine(AnimateSwing(currentBeat, currentBeat + 1, currentBeat + 2));
     }
 
     private PlayerData FindPlayerData()
@@ -95,7 +132,7 @@ public class PlayerInput : MonoBehaviour
         return Object.FindFirstObjectByType<PlayerData>();
     }
     
-    private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat)
+    private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat, int inputAllowedBeat)
     {
         yield return WaitUntilBeat(windupBeat);
         Pitcher.ChangeToWindupSprite(); // pitcher: windup
@@ -111,6 +148,9 @@ public class PlayerInput : MonoBehaviour
 
         yield return WaitUntilBeat(idleBeat);
         Pitcher.ChangeToIdleSprite(); // pitcher: back to idle
+        
+        yield return WaitUntilBeat(inputAllowedBeat);
+        isPitcherAllowedInput = true;
     }
     
     private IEnumerator WaitUntilBeat(int beat)
@@ -120,7 +160,7 @@ public class PlayerInput : MonoBehaviour
         while (AudioSettings.dspTime < targetTime) yield return null;
     }
 
-    IEnumerator AnimateSwing(int swingBeat, int backToIdleBeat)
+    IEnumerator AnimateSwing(int swingBeat, int backToIdleBeat, int inputAllowedBeat)
     {
         yield return WaitUntilBeat(swingBeat);
         Batter.ChangeToSwingingSprite();
@@ -129,6 +169,9 @@ public class PlayerInput : MonoBehaviour
         
         yield return WaitUntilBeat(backToIdleBeat);
         Batter.ChangeToIdleSprite(); // batter: back to idle
+        
+        yield return WaitUntilBeat(inputAllowedBeat);
+        isBatterAllowedInput = true;
     }
 
     private bool InputsAreLocked()
