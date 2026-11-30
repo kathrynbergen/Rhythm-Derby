@@ -29,9 +29,9 @@ public class PlayerInput : MonoBehaviour
         if (!context.performed || GameManager.Instance == null)
             return;
 
-        if (GameManager.Instance.CurrentState is StateGamePaused) // unpause if already paused
-            GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
-        else // enter pause state
+        if (GameManager.Instance.CurrentState is StateGamePaused)
+            GameManager.Instance.ResumeFromPause();
+        else if (GameManager.Instance.CurrentState is PlayingGameState)
             GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
     }
     

@@ -61,6 +61,14 @@ public class GameManager : MonoBehaviour
         CurrentState?.OnMyStateEntered();
     }
 
+    public void ResumeFromPause()
+    {
+        if (!(CurrentState is StateGamePaused)) return;
+
+        CurrentState.OnMyStateExited();
+        CurrentState = PlayingState;
+    }
+
     public void RequestLevelStart(LevelData levelData)
     {
         if (levelData == null)
