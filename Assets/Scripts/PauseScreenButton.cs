@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,11 +16,44 @@ public class PauseScreenButton : MonoBehaviour
         GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
     }
 
+    public void OnClickRestartGame()
+    {
+        GameManager gameManager = GameManager.Instance;
+        if (gameManager == null || gameManager.CurrentLevelData == null)
+        {
+            print("failed to restart");
+            return;
+        }
+
+        if (AudioManager.Instance != null) AudioManager.Instance.StopMusic(); // pause music
+
+        // reset inputfields
+        Canvas endGameCanvas = FindCanvas("EndGame-Canvas");
+        if (endGameCanvas != null)
+        {
+            foreach (TMP_InputField inputField in endGameCanvas.GetComponentsInChildren<TMP_InputField>(true)) inputField.text = string.Empty;
+        }
+
+        // start new level
+        gameManager.RequestLevelStart(gameManager.CurrentLevelData);
+    }
+
     public void OnClickReturnToMenuButton()
     {
         if (AudioManager.Instance!=null) AudioManager.Instance.StopMusic(); // pause music
         if (GameManager.Instance!=null) GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
 
         SceneManager.LoadScene("Menu"); // main menu
+    }
+
+    private static Canvas FindCanvas(string canvasName)
+    {
+        foreach (Canvas canvas in FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (canvas.name == canvasName)
+                return canvas;
+        }
+
+        return null;
     }
 }

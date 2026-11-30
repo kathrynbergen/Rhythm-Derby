@@ -77,28 +77,30 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        // set/reset levelData (holds song, BPM, etc) and completed inning count
         currentLevelData = levelData;
         completedInnings = 0;
+        // enter the start of the level state (count-in)
         ChangeState(new EnteringLevelState(this));
     }
 
     public void SetInningsToPlay(int innings)
     {
-        inningsToPlay = Mathf.Max(1, innings);
+        inningsToPlay = Mathf.Max(1, innings); // in case innings is accidentally assigned <=0
     }
 
     public bool CompleteInning()
     {
         completedInnings++;
-        GameUI.UpdateInningDisplay(Mathf.Min(completedInnings + 1, inningsToPlay));
-        return completedInnings >= inningsToPlay;
+        GameUI.UpdateInningDisplay(Mathf.Min(completedInnings + 1, inningsToPlay)); // keeps inning display from going past the # of innings needed (ex it will never display 4 after the 3rd inning ends)
+        return completedInnings >= inningsToPlay; // bool determines if game continues or ends after that inning
     }
     // every time the level is loaded, method is called
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         if (scene.name == "Game")
         {
-            GameUI.UpdateInningDisplay(Mathf.Min(completedInnings + 1, inningsToPlay));
+            GameUI.UpdateInningDisplay(Mathf.Min(completedInnings + 1, inningsToPlay)); // updates to reset display
             if (CurrentState is EnteringLevelState enteringLevelState) enteringLevelState.SetupLoadedLevel();
         } else if (scene.name == "Menu")
         {
