@@ -3,6 +3,7 @@ using UnityEngine;
 public class SaveButton : MonoBehaviour
 {
     [SerializeField] private InGameTextInput p2TextInput;
+    [SerializeField] private InGameTextInput p1TextInput;
 
     public void OnP2SaveButtonClicked()
     {
@@ -31,6 +32,35 @@ public class SaveButton : MonoBehaviour
 
         // save entry
         LeaderboardJson.AddEntry(playerName, playerData.GetPlayerTwoHighestCombo(), playerData.GetPlayerTwoAccuracyPercent());
+        Debug.Log("saved to: " + LeaderboardJson.FilePath);
+    }
+    public void OnP1SaveButtonClicked()
+    {
+        // check for invalid inputs
+        if (p1TextInput == null)
+        {
+            Debug.LogError("text Input is null");
+            return;
+        }
+        
+        string playerName = p1TextInput.GetText();
+        
+        if (string.IsNullOrWhiteSpace(playerName))
+        {
+            Debug.LogWarning("name is invalid");
+            return;
+        }
+
+        // get player's data to save
+        PlayerData playerData = FindFirstObjectByType<PlayerData>();
+        if (playerData == null)
+        {
+            Debug.LogError("PlayerData not found");
+            return;
+        }
+
+        // save entry
+        LeaderboardJson.AddEntry(playerName, playerData.GetPlayerOneHighestCombo(), playerData.GetPlayerOneAccuracyPercent());
         Debug.Log("saved to: " + LeaderboardJson.FilePath);
     }
 }
