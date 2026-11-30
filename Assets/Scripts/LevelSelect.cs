@@ -1,4 +1,6 @@
 using UnityEngine;
+using TMPro;
+using System.Collections.Generic;
 
 public class MainMenuButtons : MonoBehaviour
 {
@@ -7,6 +9,22 @@ public class MainMenuButtons : MonoBehaviour
     [SerializeField] private Canvas mainMenuCanvas;
     [SerializeField] private Canvas inningSelectionCanvas;
 
+    private GameObject leaderboardPanel;
+    private TMP_Text leaderboardNamesText;
+    private TMP_Text leaderboardAccuracyText;
+    private TMP_Text leaderboardComboText;
+
+    private void Awake()
+    {
+        leaderboardPanel = GameObject.Find("Leaderboard-Panel");
+        leaderboardNamesText = FindLeaderboardText("LeaderboardName-Text");
+        leaderboardAccuracyText = FindLeaderboardText("LeaderboardAccuracy-Text");
+        leaderboardComboText = FindLeaderboardText("LeaderboardCombo-Text");
+
+        if (leaderboardPanel != null) leaderboardPanel.SetActive(false);
+        else Debug.LogError("Leaderboard-Panel not found");
+    }
+
     public void OnClickStartGame()
     {
         // hide menu canvas
@@ -14,11 +32,7 @@ public class MainMenuButtons : MonoBehaviour
         // show selection canvas
         inningSelectionCanvas.enabled = true;
     }
-
-    public void OnClickLeaderboard()
-    {
-        Debug.Log("leaderboard shows up now!!");
-    }
+    
     public void OnBackButtonClick()
     {
         // hide selection canvas
@@ -46,5 +60,56 @@ public class MainMenuButtons : MonoBehaviour
     private void StartLevel(LevelData levelData)
     {
         GameManager.Instance.RequestLevelStart(levelData);
+    }
+    
+    public void OnClickLeaderboard()
+    {
+        if (leaderboardPanel == null)
+        {
+            Debug.LogError("Cannot show leaderboard: Leaderboard-Panel was not found.");
+            return;
+        }
+
+        PopulateLeaderboard();
+        leaderboardPanel.SetActive(true);
+    }
+
+    private void PopulateLeaderboard()
+    {
+        List<LeaderboardJson.Entry> entries = LeaderboardJson.ReadEntries();
+        entries.Sort((left, right) => right.accuracy.CompareTo(left.accuracy));
+        int entriesToShow = Mathf.Min(entries.Count, 10);
+        string[] names = new string[entriesToShow];
+        string[] accuracies = new string[entriesToShow];
+        string[] combos = new string[entriesToShow];
+
+        for (int i = 0; i < entriesToShow; i++)
+        {
+            LeaderboardJson.Entry entry = entries[i];
+            names[i] = entry.playerName;
+            accuracies[i] = entry.accuracy.ToString("0.#") + "%";
+            combos[i] = entry.highestCombo.ToString();
+        }
+
+        SetLeaderboardText(leaderboardNamesText, names, "LeaderboardName-Text");
+        SetLeaderboardText(leaderboardAccuracyText, accuracies, "LeaderboardAccuracy-Text");
+        SetLeaderboardText(leaderboardComboText, combos, "LeaderboardCombo-Text");
+    }
+
+    private static TMP_Text FindLeaderboardText(string objectName)
+    {
+        GameObject textObject = GameObject.Find(objectName);
+        return textObject != null ? textObject.GetComponent<TMP_Text>() : null;
+    }
+
+    private static void SetLeaderboardText(TMP_Text textComponent, string[] rows, string objectName)
+    {
+        if (textComponent == null)
+        {
+            Debug.LogError(objectName + " text component was not found in the menu scene.");
+            return;
+        }
+
+        textComponent.text = string.Join("\n", rows);
     }
 }

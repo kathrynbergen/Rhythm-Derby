@@ -6,16 +6,31 @@ public class SaveButton : MonoBehaviour
 
     public void OnP2SaveButtonClicked()
     {
+        // check for invalid inputs
         if (p2TextInput == null)
         {
-            Debug.Log("p2TextInput is null");
+            Debug.LogError("text Input is null");
+            return;
+        }
+        
+        string playerName = p2TextInput.GetText();
+        
+        if (string.IsNullOrWhiteSpace(playerName))
+        {
+            Debug.LogWarning("name is invalid");
             return;
         }
 
-        Debug.Log("P2 input: " + p2TextInput.GetText());
-        // addme
-        // text underneath button says "saved!"
-        // button is locked from new input
-        // add to json leaderboard file formatted correctly with their name, highest combo, and accuracy. sorted by accuracy
+        // get player's data to save
+        PlayerData playerData = FindFirstObjectByType<PlayerData>();
+        if (playerData == null)
+        {
+            Debug.LogError("PlayerData not found");
+            return;
+        }
+
+        // save entry
+        LeaderboardJson.AddEntry(playerName, playerData.GetPlayerTwoHighestCombo(), playerData.GetPlayerTwoAccuracyPercent());
+        Debug.Log("saved to: " + LeaderboardJson.FilePath);
     }
 }
