@@ -83,7 +83,7 @@ public class PlayerInput : MonoBehaviour
         beatPattern[0] = currentBeat; // windup
         beatPattern[1] = currentBeat + 1; // throw (batter hits here)
         beatPattern[2] = currentBeat + 2; // back to idle
-        beatPattern[3] = currentBeat + 3; //can input again
+        //beatPattern[3] = currentBeat + 3; //can input again
         
         return beatPattern;
     }
@@ -117,7 +117,7 @@ public class PlayerInput : MonoBehaviour
 
         beatPattern = determinePitcherBeatPattern(currentBeat);
         targetSwingBeat = beatPattern[1];
-        StartCoroutine(AnimatePitch(beatPattern[0], beatPattern[1], beatPattern[2], beatPattern[3]));
+        StartCoroutine(AnimatePitch(beatPattern[0], beatPattern[1], beatPattern[2]));
     }
 
     private void StartSwing()
@@ -129,7 +129,7 @@ public class PlayerInput : MonoBehaviour
 
         int currentBeat = accuracySnapper.SnapToClosestBeat(inputTime);
         Batter.ChangeToDoneSwingingSprite();
-        StartCoroutine(AnimateSwing(currentBeat, currentBeat + 1, currentBeat + 2));
+        StartCoroutine(AnimateSwing(currentBeat, currentBeat + 1));
     }
 
     private PlayerData FindPlayerData()
@@ -137,7 +137,7 @@ public class PlayerInput : MonoBehaviour
         return Object.FindFirstObjectByType<PlayerData>();
     }
     
-    private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat, int inputAllowedBeat)
+    private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat)
     {
         yield return WaitUntilBeat(windupBeat);
         Pitcher.ChangeToWindupSprite(); // pitcher: windup
@@ -154,7 +154,7 @@ public class PlayerInput : MonoBehaviour
         yield return WaitUntilBeat(idleBeat);
         Pitcher.ChangeToIdleSprite(); // pitcher: back to idle
         
-        yield return WaitUntilBeat(inputAllowedBeat);
+        //yield return WaitUntilBeat(inputAllowedBeat);
         isPitcherAllowedInput = true;
     }
     
@@ -165,7 +165,7 @@ public class PlayerInput : MonoBehaviour
         while (AudioSettings.dspTime < targetTime) yield return null;
     }
 
-    IEnumerator AnimateSwing(int swingBeat, int backToIdleBeat, int inputAllowedBeat)
+    IEnumerator AnimateSwing(int swingBeat, int backToIdleBeat)
     {
         yield return WaitUntilBeat(swingBeat);
         Batter.ChangeToSwingingSprite();
@@ -175,7 +175,7 @@ public class PlayerInput : MonoBehaviour
         yield return WaitUntilBeat(backToIdleBeat);
         Batter.ChangeToIdleSprite(); // batter: back to idle
         
-        yield return WaitUntilBeat(inputAllowedBeat);
+        //yield return WaitUntilBeat(inputAllowedBeat);
         isBatterAllowedInput = true;
     }
 
