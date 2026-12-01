@@ -7,6 +7,7 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get;  private set; }
     
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource soundEffectAudioSource;
     [SerializeField] private AudioClip menuMusic;
 
     private Coroutine songEnd = null;
@@ -42,8 +43,16 @@ public class AudioManager : MonoBehaviour
         if (scene.name == "Menu") PlayMusic(menuMusic);
     }
     
+    // for any sfx (hit/pitch, etc)
+    public void PlaySoundEffect(AudioClip sfx)
+    {
+        if (soundEffectAudioSource == null ||  sfx == null) return;
+        soundEffectAudioSource.clip = sfx;
+        soundEffectAudioSource.Play();
+    }
+    
     // for playing any music (menu music, lose/win music, etc)
-    public void PlayMusic(AudioClip music)
+    private void PlayMusic(AudioClip music)
     {
         CancelSongEndTracker();
         if (audioSource == null || music == null) return;
@@ -56,18 +65,15 @@ public class AudioManager : MonoBehaviour
     // timer ending should forcefully swap sides/end game states - song ending should swap sides
     private IEnumerator songEndTracker(float delayBeforePlayback)
     {
-        if (delayBeforePlayback > 0f)
-            yield return new WaitForSeconds(delayBeforePlayback);
+        if (delayBeforePlayback > 0f) yield return new WaitForSeconds(delayBeforePlayback);
 
-        if (audioSource == null || audioSource.clip == null)
-            yield break;
+        if (audioSource == null || audioSource.clip == null) yield break;
 
         float duration = audioSource.clip.length - audioSource.time;
         yield return new WaitForSeconds(duration);
 
         songEnd = null;
-        if (GameManager.Instance != null && GameManager.Instance.CurrentState is PlayingGameState)
-            GameManager.Instance.ChangeState(new EndGameState(GameManager.Instance));
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState is PlayingGameState) GameManager.Instance.ChangeState(new EndGameState(GameManager.Instance));
     }
     // for playing music when you need to synchronize (like start of rhythm game song)
     public void PlayMusic(AudioClip music, double startTime)

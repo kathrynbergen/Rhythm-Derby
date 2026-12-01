@@ -4136,6 +4136,9 @@ MonoBehaviour:
   popup: {fileID: 185560670}
   crowd: {fileID: 444105780}
   playerData: {fileID: 1348612113}
+  strikeSound: {fileID: 8300000, guid: cf09d0a2fd9910749add930343d6b765, type: 3}
+  singleSound: {fileID: 8300000, guid: 0fc82bc5b54cc9b43959ecad93fd2778, type: 3}
+  homeRunSound: {fileID: 8300000, guid: b669e0abc9b29174ca2993ce8392cad1, type: 3}
 --- !u!4 &702374559
 Transform:
   m_ObjectHideFlags: 0

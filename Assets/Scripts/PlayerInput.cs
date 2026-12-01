@@ -26,13 +26,10 @@ public class PlayerInput : MonoBehaviour
     
     public void Pause(InputAction.CallbackContext context)
     {
-        if (!context.performed || GameManager.Instance == null)
-            return;
+        if (!context.performed || GameManager.Instance == null) return;
 
-        if (GameManager.Instance.CurrentState is StateGamePaused)
-            GameManager.Instance.ResumeFromPause();
-        else if (GameManager.Instance.CurrentState is PlayingGameState)
-            GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
+        if (GameManager.Instance.CurrentState is StateGamePaused) GameManager.Instance.ResumeFromPause();
+        else if (GameManager.Instance.CurrentState is PlayingGameState) GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
     }
     
     public void ResetPlayers()
@@ -134,7 +131,7 @@ public class PlayerInput : MonoBehaviour
 
     private PlayerData FindPlayerData()
     {
-        return Object.FindFirstObjectByType<PlayerData>();
+        return FindFirstObjectByType<PlayerData>();
     }
     
     private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat)
