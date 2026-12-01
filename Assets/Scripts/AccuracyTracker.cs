@@ -13,7 +13,7 @@ public class AccuracyTracker : MonoBehaviour
 
     [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
-    public bool DetermineAccuracy(double inputTime, double targetBeatTime)
+    public bool DetermineAccuracy(double inputTime, double targetBeatTime, bool batterSwinging)
     {
         // determine how far they were to the intended beat
         double timeToIntendedBeat = Math.Abs(inputTime - targetBeatTime);
@@ -21,7 +21,11 @@ public class AccuracyTracker : MonoBehaviour
         // give a rating based on how far they were
         Accuracy accuracy;
 
-        if (timeToIntendedBeat < greatHitInterval)
+        if (!batterSwinging)
+        {
+            accuracy = Accuracy.Strike;
+        }
+        else if (timeToIntendedBeat < greatHitInterval)
         {
             accuracy = Accuracy.HomeRun;
             crowd.StartWave();
@@ -29,7 +33,8 @@ public class AccuracyTracker : MonoBehaviour
         } else if (timeToIntendedBeat < goodHitInterval)
         {
             accuracy = Accuracy.Single;
-        } else // miss
+        } 
+        else // miss
         {
             accuracy = Accuracy.Strike;
         }

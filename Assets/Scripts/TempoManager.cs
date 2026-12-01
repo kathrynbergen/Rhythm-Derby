@@ -9,6 +9,10 @@ public class TempoManager : MonoBehaviour
     public AudioSource audioSource;
     public AudioClip soundEffect;
 
+    [SerializeField] private CrowdAnimate crowd;
+    [SerializeField] private PitcherSpriteAnimator Pitcher;
+    [SerializeField] private BatterSpriteAnimator Batter;
+    
     private double metronomeStartTime;
 
     private int currentBeat = 0;
@@ -90,7 +94,12 @@ public class TempoManager : MonoBehaviour
     {
         //metronome
         currentBeat++;
-        audioSource.PlayOneShot(soundEffect);
+        
+        //bobbing animations
+        Pitcher.bobCharacter();
+        Batter.bobCharacter();
+        crowd.bobRow();
+        
         print("beat = " + beat);
     }
     

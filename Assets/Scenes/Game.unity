@@ -2895,6 +2895,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TempoManager
   audioSource: {fileID: 1337351017}
   soundEffect: {fileID: 8300000, guid: 6b4e0b38f3ff04fa0aa18b4e255f992a, type: 3}
+  crowd: {fileID: 444105780}
+  Pitcher: {fileID: 1494790736}
+  Batter: {fileID: 634590456}
 --- !u!4 &521729667
 Transform:
   m_ObjectHideFlags: 0
@@ -3078,7 +3081,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 561744765}
         m_TargetAssemblyTypeName: PlayerInput, Assembly-CSharp
-        m_MethodName: Pitch
+        m_MethodName: PlayerOneInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3094,7 +3097,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 561744765}
         m_TargetAssemblyTypeName: PlayerInput, Assembly-CSharp
-        m_MethodName: Swing
+        m_MethodName: PlayerTwoInput
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3450,7 +3453,7 @@ Transform:
   m_GameObject: {fileID: 634590455}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -7.2, y: -1.5, z: 0}
+  m_LocalPosition: {x: -7.2, y: -4.63, z: 0}
   m_LocalScale: {x: 1.02, y: 1.02, z: 1.02}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -7717,7 +7720,7 @@ Transform:
   m_GameObject: {fileID: 1494790734}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.2, y: -1.1, z: 0}
+  m_LocalPosition: {x: 7.2, y: -4.25, z: 0}
   m_LocalScale: {x: 1.01, y: 1.01, z: 1.01}
   m_ConstrainProportionsScale: 1
   m_Children: []

@@ -11,6 +11,9 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private BallAnimator Ball;
     [SerializeField] private AccuracyTracker accuracyTracker;
 
+    private bool didBatterSwingWhenPitcherInput = false;
+    private bool isBatterSwinging = false;
+    
     private bool isPitcherAllowedInput = true;
     private bool isBatterAllowedInput = true;
     private int[] beatPattern;
@@ -52,7 +55,7 @@ public class PlayerInput : MonoBehaviour
     }
     
     // Player one always uses J. Which play J triggers depends on the current half.
-    public void Pitch(InputAction.CallbackContext context)
+    public void PlayerOneInput(InputAction.CallbackContext context)
     {
         if (!context.performed || InputsAreLocked()) return;
 
@@ -89,7 +92,7 @@ public class PlayerInput : MonoBehaviour
     }
     
     // Player two always uses F. Which play F triggers depends on the current half.
-    public void Swing(InputAction.CallbackContext context)
+    public void PlayerTwoInput(InputAction.CallbackContext context)
     {
         if (!context.performed || InputsAreLocked()) return;
 
@@ -124,7 +127,9 @@ public class PlayerInput : MonoBehaviour
     {
         double inputTime = tempoManager.GetSongTime();
         double targetTime = tempoManager.GetBeatTimeFromStart(targetSwingBeat);
-        bool inningEnded = accuracyTracker.DetermineAccuracy(inputTime, targetTime);
+        bool inningEnded = accuracyTracker.DetermineAccuracy(inputTime, targetTime, true);
+        isBatterSwinging = true;
+        
         if (inningEnded) return;
 
         int currentBeat = accuracySnapper.SnapToClosestBeat(inputTime);
@@ -156,6 +161,12 @@ public class PlayerInput : MonoBehaviour
         
         //yield return WaitUntilBeat(inputAllowedBeat);
         isPitcherAllowedInput = true;
+
+        if (!isBatterSwinging)
+        {
+            //input time is redundant here, only checking to see if batter swung
+            accuracyTracker.DetermineAccuracy(0,0, false);
+        }
     }
     
     private IEnumerator WaitUntilBeat(int beat)
@@ -177,6 +188,7 @@ public class PlayerInput : MonoBehaviour
         
         //yield return WaitUntilBeat(inputAllowedBeat);
         isBatterAllowedInput = true;
+        isBatterSwinging = false;
     }
 
     private bool InputsAreLocked()
