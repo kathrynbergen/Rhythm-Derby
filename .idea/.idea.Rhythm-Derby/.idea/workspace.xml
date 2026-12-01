@@ -6,26 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="11f69293-c17f-419f-8b85-14f81ee80122" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Game.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Game.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AnimationFlair/CrowdAnimate.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AnimationFlair/CrowdAnimate.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerInput.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerInput.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Sprite Animator/SpriteAnimator.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Sprite Animator/SpriteAnimator.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/TempoManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/TempoManager.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterHitSuccess.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterHitSuccess.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterIdle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterIdle.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterSwing.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/BlueBatterSwing.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterHitSuccess.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterHitSuccess.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterIdle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterIdle.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterSwing.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Batter Spites/RedBatterSwing.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherIdle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherIdle.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherThrow.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherThrow.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherWindup.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/BluePitcherWindup.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherIdle.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherIdle.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherThrow.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherThrow.png.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherWindup.png.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Sprites/Pitcher Sprites/RedPitcherWindup.png.meta" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,6 +19,7 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -53,10 +34,20 @@
   }
 }</component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Plugins/Demigiant.meta" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Game.unity" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Accuracy.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AccuracySnapper.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AnimationFlair/CrowdAnimate.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AudioManager.cs" root0="FORCE_HIGHLIGHTING" />
@@ -65,7 +56,10 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/LevelSelect.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerData.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerInput.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Sprite Animator/PitcherSpriteAnimator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Sprite Animator/SpriteAnimator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/States/GameState.cs" root0="FORCE_HIGHLIGHTING" />
@@ -80,20 +74,20 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "ColeBranchAwesome",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
       <option name="EXE_PATH" value="/Applications/Unity/Hub/Editor/6000.3.22f1/Unity.app/Contents/MacOS/Unity" />
