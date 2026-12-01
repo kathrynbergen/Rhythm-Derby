@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,7 +7,11 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get;  private set; }
     
     [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioSource batterSoundEffectAudioSource;
+    [SerializeField] private AudioSource pitcherSoundEffectAudioSource;
     [SerializeField] private AudioClip menuMusic;
+
+    private Coroutine songEnd = null;
 
     public void Awake()
     {
@@ -39,25 +44,67 @@ public class AudioManager : MonoBehaviour
         if (scene.name == "Menu") PlayMusic(menuMusic);
     }
     
-    // for playing any music (menu music, lose/win music, etc)
-    public void PlayMusic(AudioClip music)
+    public void PlayBatterSoundEffect(AudioClip sfx)
     {
-        if (audioSource == null || music == null) return;
-        audioSource.clip = music;
-        audioSource.Play();
+        if (batterSoundEffectAudioSource == null || sfx == null) return;
+        batterSoundEffectAudioSource.PlayOneShot(sfx);
+    }
+
+    public void PlayPitcherSoundEffect(AudioClip sfx)
+    {
+        if (pitcherSoundEffectAudioSource == null || sfx == null) return;
+        pitcherSoundEffectAudioSource.PlayOneShot(sfx);
     }
     
+    // for playing any music (menu music, lose/win music, etc)
+    private void PlayMusic(AudioClip music)
+    {
+        CancelSongEndTracker();
+        if (audioSource == null || music == null) return;
+        audioSource.clip = music;
+        audioSource.time = 0f;
+        audioSource.Play();
+        songEnd = StartCoroutine(songEndTracker(0f));
+    }
+
+    // timer ending should forcefully swap sides/end game states - song ending should swap sides
+    private IEnumerator songEndTracker(float delayBeforePlayback)
+    {
+        if (delayBeforePlayback > 0f) yield return new WaitForSeconds(delayBeforePlayback);
+
+        if (audioSource == null || audioSource.clip == null) yield break;
+
+        float duration = audioSource.clip.length - audioSource.time;
+        yield return new WaitForSeconds(duration);
+
+        songEnd = null;
+        if (GameManager.Instance != null && GameManager.Instance.CurrentState is PlayingGameState) GameManager.Instance.ChangeState(new EndGameState(GameManager.Instance));
+    }
     // for playing music when you need to synchronize (like start of rhythm game song)
     public void PlayMusic(AudioClip music, double startTime)
     {
+        CancelSongEndTracker();
+        if (audioSource == null || music == null) return;
         audioSource.Stop();
         audioSource.clip = music;
         audioSource.PlayScheduled(startTime);
+
+        float delay = Mathf.Max(0f, (float)(startTime - AudioSettings.dspTime));
+        songEnd = StartCoroutine(songEndTracker(delay));
     }
 
     public void StopMusic()
     {
+        CancelSongEndTracker();
+        if (audioSource == null) return;
         audioSource.Stop();
         audioSource.clip = null;
+    }
+
+    private void CancelSongEndTracker()
+    {
+        if (songEnd == null) return;
+        StopCoroutine(songEnd);
+        songEnd = null;
     }
 }

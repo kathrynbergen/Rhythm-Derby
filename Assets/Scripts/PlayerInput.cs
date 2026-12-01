@@ -14,6 +14,9 @@ public class PlayerInput : MonoBehaviour
     private bool didBatterSwingWhenPitcherInput = false;
     private bool isBatterSwinging = false;
     
+    [SerializeField] private AudioClip pitcherWindupClip;
+    [SerializeField] private AudioClip pitcherThrowClip;
+
     private bool isPitcherAllowedInput = true;
     private bool isBatterAllowedInput = true;
     private int[] beatPattern;
@@ -29,13 +32,10 @@ public class PlayerInput : MonoBehaviour
     
     public void Pause(InputAction.CallbackContext context)
     {
-        if (!context.performed || GameManager.Instance == null)
-            return;
+        if (!context.performed || GameManager.Instance == null) return;
 
-        if (GameManager.Instance.CurrentState is StateGamePaused) // unpause if already paused
-            GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
-        else // enter pause state
-            GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
+        if (GameManager.Instance.CurrentState is StateGamePaused) GameManager.Instance.ResumeFromPause();
+        else if (GameManager.Instance.CurrentState is PlayingGameState) GameManager.Instance.ChangeState(new StateGamePaused(GameManager.Instance));
     }
     
     public void ResetPlayers()
@@ -139,16 +139,18 @@ public class PlayerInput : MonoBehaviour
 
     private PlayerData FindPlayerData()
     {
-        return Object.FindFirstObjectByType<PlayerData>();
+        return FindFirstObjectByType<PlayerData>();
     }
     
     private IEnumerator AnimatePitch(int windupBeat, int throwBeat, int idleBeat)
     {
         yield return WaitUntilBeat(windupBeat);
         Pitcher.ChangeToWindupSprite(); // pitcher: windup
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherWindupClip);
 
         yield return WaitUntilBeat(throwBeat);
         Pitcher.ChangeToThrowingSprite(); // pitcher: throw
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherThrowClip);
         
         Ball.Appear();
 
