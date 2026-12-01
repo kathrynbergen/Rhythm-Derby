@@ -7,7 +7,8 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance { get;  private set; }
     
     [SerializeField] private AudioSource audioSource;
-    [SerializeField] private AudioSource soundEffectAudioSource;
+    [SerializeField] private AudioSource batterSoundEffectAudioSource;
+    [SerializeField] private AudioSource pitcherSoundEffectAudioSource;
     [SerializeField] private AudioClip menuMusic;
 
     private Coroutine songEnd = null;
@@ -43,12 +44,16 @@ public class AudioManager : MonoBehaviour
         if (scene.name == "Menu") PlayMusic(menuMusic);
     }
     
-    // for any sfx (hit/pitch, etc)
-    public void PlaySoundEffect(AudioClip sfx)
+    public void PlayBatterSoundEffect(AudioClip sfx)
     {
-        if (soundEffectAudioSource == null ||  sfx == null) return;
-        soundEffectAudioSource.clip = sfx;
-        soundEffectAudioSource.Play();
+        if (batterSoundEffectAudioSource == null || sfx == null) return;
+        batterSoundEffectAudioSource.PlayOneShot(sfx);
+    }
+
+    public void PlayPitcherSoundEffect(AudioClip sfx)
+    {
+        if (pitcherSoundEffectAudioSource == null || sfx == null) return;
+        pitcherSoundEffectAudioSource.PlayOneShot(sfx);
     }
     
     // for playing any music (menu music, lose/win music, etc)

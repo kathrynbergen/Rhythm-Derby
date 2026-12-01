@@ -11,6 +11,9 @@ public class PlayerInput : MonoBehaviour
     [SerializeField] private BallAnimator Ball;
     [SerializeField] private AccuracyTracker accuracyTracker;
 
+    [SerializeField] private AudioClip pitcherWindupClip;
+    [SerializeField] private AudioClip pitcherThrowClip;
+
     private bool isPitcherAllowedInput = true;
     private bool isBatterAllowedInput = true;
     private int[] beatPattern;
@@ -138,9 +141,11 @@ public class PlayerInput : MonoBehaviour
     {
         yield return WaitUntilBeat(windupBeat);
         Pitcher.ChangeToWindupSprite(); // pitcher: windup
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherWindupClip);
 
         yield return WaitUntilBeat(throwBeat);
         Pitcher.ChangeToThrowingSprite(); // pitcher: throw
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherThrowClip);
         
         Ball.Appear();
 

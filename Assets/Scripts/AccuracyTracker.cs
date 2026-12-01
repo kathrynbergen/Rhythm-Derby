@@ -13,9 +13,9 @@ public class AccuracyTracker : MonoBehaviour
 
     [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
-    [SerializeField] private AudioClip strikeSound;
-    [SerializeField] private AudioClip singleSound;
-    [SerializeField] private AudioClip homeRunSound;
+    [SerializeField] private AudioClip strikeClip;
+    [SerializeField] private AudioClip singleClip;
+    [SerializeField] private AudioClip homeRunClip;
     public bool DetermineAccuracy(double inputTime, double targetBeatTime)
     {
         // determine how far they were to the intended beat
@@ -60,20 +60,20 @@ public class AccuracyTracker : MonoBehaviour
         switch (accuracy)
         {
             case Accuracy.Strike:
-                sound = strikeSound;
+                sound = strikeClip;
                 break;
             case Accuracy.Single:
-                sound = singleSound;
+                sound = singleClip;
                 break;
             case Accuracy.HomeRun:
-                sound = homeRunSound;
+                sound = homeRunClip;
                 break;
             default:
                 print("unrecognized accuracy");
                 return;
         }
 
-        AudioManager.Instance.PlaySoundEffect(sound);
+        AudioManager.Instance.PlayBatterSoundEffect(sound);
     }
     
 }
