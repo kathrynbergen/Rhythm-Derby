@@ -47,7 +47,7 @@ public class PopUpSequences : MonoBehaviour
         enablePopUpText(PopupTextToShow);
         if (isChangeSides)
         {
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(2f);
             isChangeSides = false;
         }
         else

@@ -6,13 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="11f69293-c17f-419f-8b85-14f81ee80122" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/SoccerLeague SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/SoccerLeague SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Game.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Game.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GameUI.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GameUI.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PopupManager.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PopupManager.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +15,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="master" />
+        <entry key="$PROJECT_DIR$" value="UIFixesBranch" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -75,7 +68,7 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "UIFixesBranch",
+    "git-widget-placeholder": "master",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
@@ -241,7 +234,8 @@
     <MESSAGE value="starting StateMachine for animation" />
     <MESSAGE value="Different cooldown?" />
     <MESSAGE value="please" />
-    <option name="LAST_COMMIT_MESSAGE" value="please" />
+    <MESSAGE value="UI COMPLETE!" />
+    <option name="LAST_COMMIT_MESSAGE" value="UI COMPLETE!" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
