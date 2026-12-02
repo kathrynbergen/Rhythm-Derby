@@ -16,6 +16,7 @@ public class AccuracyTracker : MonoBehaviour
     [SerializeField] private AudioClip strikeClip;
     [SerializeField] private AudioClip singleClip;
     [SerializeField] private AudioClip homeRunClip;
+
     public bool DetermineAccuracy(double inputTime, double targetBeatTime, bool batterSwinging)
     {
         // determine how far they were to the intended beat

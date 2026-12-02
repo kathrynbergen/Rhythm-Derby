@@ -4,9 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="11f69293-c17f-419f-8b85-14f81ee80122" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Rhythm-Derby/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="11f69293-c17f-419f-8b85-14f81ee80122" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -19,7 +17,6 @@
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-    <option name="RESET_MODE" value="HARD" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -35,17 +32,11 @@
 }</component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/SoccerLeagueCollege SDF.asset" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Fonts/bitcrusher condensed bd SDF.asset" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Plugins/Demigiant.meta" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Game.unity" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Accuracy.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AccuracySnapper.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/AccuracyTracker.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/AccuracyTracker.cs" root0="FORCE_HIGHLIGHTING" />
@@ -56,9 +47,7 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/LevelSelect.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerData.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerInput.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock:///Users/coleshaffer47/RiderProjects/Rhythm-Derby/Assets/Scripts/PlayerInput.cs" root0="SKIP_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Sprite Animator/PitcherSpriteAnimator.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Sprite Animator/SpriteAnimator.cs" root0="FORCE_HIGHLIGHTING" />
@@ -80,7 +69,7 @@
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;ColeBranchAwesome&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
@@ -204,7 +193,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796065203052</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="please">
+      <option name="closed" value="true" />
+      <created>1796192260343</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1796192260343</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -236,7 +233,8 @@
     <MESSAGE value="DOTWEEN" />
     <MESSAGE value="starting StateMachine for animation" />
     <MESSAGE value="Different cooldown?" />
-    <option name="LAST_COMMIT_MESSAGE" value="Different cooldown?" />
+    <MESSAGE value="please" />
+    <option name="LAST_COMMIT_MESSAGE" value="please" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
