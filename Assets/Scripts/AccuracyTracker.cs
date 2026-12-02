@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 
 // Determines player scoring (how close were they to the intended beat?)
@@ -45,7 +46,7 @@ public class AccuracyTracker : MonoBehaviour
 
         // update pitcher/batter data
         playerData.UpdateAccuracy(accuracy);
-        popup.AccuracyPopup(accuracy);
+        GameUI.AccuracyPopup(accuracy);
         TriggerSFX(accuracy);
 
         if (playerData.GetPlayerMissCount() >= 3)

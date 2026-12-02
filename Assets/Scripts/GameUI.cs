@@ -3,6 +3,14 @@ using UnityEngine;
 
 public static class GameUI
 {
+    private static PopUpSequences popUpSequencesInstance;
+    private static PopUpSequences GetPopUpSequences()
+    {
+        if (popUpSequencesInstance == null)
+            popUpSequencesInstance = Object.FindAnyObjectByType<PopUpSequences>();
+        return popUpSequencesInstance;
+    }
+    
     public static void UpdateComboDisplay(bool batter, int combo)
     {
         string objectName = batter ? "BatterCombo-Text" : "PitcherCombo-Text";
@@ -10,6 +18,34 @@ public static class GameUI
         if (text != null)
         {
             text.text = $"Combo: {combo}";
+        }
+    }
+    
+    public static void AccuracyPopup(Accuracy accuracy)
+    {
+        PopUpSequences sequences = GetPopUpSequences();
+        TMP_Text PopupText = null;
+        
+        switch (accuracy)
+        {
+            case Accuracy.HomeRun:
+                PopupText = FindText("HomeRun-Text");
+                break;
+            case Accuracy.Strike:
+                PopupText = FindText("StrikeNotif-Text");
+                break;
+            case Accuracy.Single:
+                //NO TEXT WHEN YOU GET A REGULAR HIT. CHANGE THIS IF YOU WANT IG. UNCOMMENT NEXT LINE TO DO SO AND IT WORKS
+                //PopupText = FindText("Hit-Text");
+                break;
+            default:
+                Debug.Log("Unknown accuracy, can't create popup for accuracy "+accuracy);
+                break;
+        }
+        
+        if (PopupText != null)
+        {
+            sequences.StartPopUpSequence(PopupText);
         }
     }
 

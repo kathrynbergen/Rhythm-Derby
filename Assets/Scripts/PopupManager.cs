@@ -1,8 +1,11 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
+
 
 public class PopupManager : MonoBehaviour
 {
+    private bool isFirstHalfOfInning = true;
     [SerializeField] private Image popupImage;
     
     [SerializeField] private Sprite homeRunSprite;
@@ -35,15 +38,38 @@ public class PopupManager : MonoBehaviour
 
     public void SwapSides()
     {
+        if (isFirstHalfOfInning)
+        {
+            FindText("PlayerOne-Text").text = "Player One (J) is currently BATTING.";
+            FindText("PlayerTwo-Text").text = "Player Two (F) is currently PITCHING.";
+        }
+        else
+        {
+            FindText("PlayerOne-Text").text = "Player One (J) is currently PITCHING.";
+            FindText("PlayerTwo-Text").text = "Player Two (F) is currently BATTING.";
+        }
+
         RectTransform imageRectTransform = popupImage.rectTransform;
         Vector2 anchoredPosition = imageRectTransform.anchoredPosition;
         anchoredPosition.x *= -1f;
         imageRectTransform.anchoredPosition = anchoredPosition;
+        
+        isFirstHalfOfInning = !isFirstHalfOfInning;
     }
     private void SetImageAlpha(float alphaValue)
     {
         Color tempColor = popupImage.color;
         tempColor.a = alphaValue;
         popupImage.color = tempColor;
+    }
+    
+    private TMP_Text FindText(string objectName)
+    {
+        foreach (TMP_Text text in FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (text.gameObject.name == objectName) return text;
+        }
+
+        return null;
     }
 }
