@@ -1,5 +1,4 @@
 using UnityEngine;
-using System.Collections;
 
 
 public class EndGameState : GameState
@@ -47,7 +46,7 @@ public class EndGameState : GameState
 
         Debug.Log("Three strikes. Swapping sides.");
         
-        gameManager.ChangeState(gameManager.PlayingState);
+        gameManager.ChangeState(new EnteringLevelState(gameManager, false));
     }
 
     public override void OnMyStateExited()

@@ -32,6 +32,44 @@ public class PopUpSequences : MonoBehaviour
         StartCoroutine(PopupSequence(PopupText));
     }
 
+    public void StartCountInSequence()
+    {
+        StopAllCoroutines();
+        isChangeSides = false;
+        StartCoroutine(CountInSequence());
+    }
+
+    private IEnumerator CountInSequence()
+    {
+        // count-in pops up on screen over everything same as the strike/hit/home run popups
+        TMP_Text countText = FindText("ChangeSides-Text");
+        if (countText == null)
+        {
+            print("ChangeSides-Text not found, can't display count-in");
+            yield break;
+        }
+
+        // setup for popup
+        SetTextEnabled(false);
+        string originalText = countText.text;
+        enablePopUpText(countText);
+
+        // count-in
+        countText.text = "3...";
+        yield return new WaitForSeconds(1f);
+        countText.text = "2...";
+        yield return new WaitForSeconds(1f);
+        countText.text = "1...";
+        yield return new WaitForSeconds(1f);
+        countText.text = "Go!";
+        yield return new WaitForSeconds(0.5f);
+
+        // reset to normal display
+        disablePopUpText(countText);
+        countText.text = originalText;
+        SetTextEnabled(true);
+    }
+
     private IEnumerator PopupSequence(TMP_Text PopupTextToShow)
     {
         SetTextEnabled(false);

@@ -6,8 +6,7 @@ public static class GameUI
     private static PopUpSequences popUpSequencesInstance;
     private static PopUpSequences GetPopUpSequences()
     {
-        if (popUpSequencesInstance == null)
-            popUpSequencesInstance = Object.FindAnyObjectByType<PopUpSequences>();
+        if (popUpSequencesInstance == null) popUpSequencesInstance = Object.FindAnyObjectByType<PopUpSequences>();
         return popUpSequencesInstance;
     }
     
@@ -47,6 +46,13 @@ public static class GameUI
         {
             sequences.StartPopUpSequence(PopupText);
         }
+    }
+
+    public static void StartCountInSequence()
+    {
+        PopUpSequences sequences = GetPopUpSequences();
+        if (sequences != null) sequences.StartCountInSequence();
+        else Debug.LogError("cannot display the count-in");
     }
 
     public static void UpdateInningDisplay(int inning)

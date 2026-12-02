@@ -45,7 +45,7 @@ public class SpriteAnimator : MonoBehaviour
         bobSequence.SetLoops(-1, LoopType.Yoyo);
         bobTween = bobSequence;
     }
-    
+
     /* OLD ANIM BOB
      * .SetEase(Ease.InOutSine)
        .SetLoops(-1, LoopType.Yoyo);

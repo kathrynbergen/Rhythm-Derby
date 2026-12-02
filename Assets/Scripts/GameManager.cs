@@ -95,6 +95,7 @@ public class GameManager : MonoBehaviour
         GameUI.UpdateInningDisplay(Mathf.Min(completedInnings + 1, inningsToPlay)); // keeps inning display from going past the # of innings needed (ex it will never display 4 after the 3rd inning ends)
         return completedInnings >= inningsToPlay; // bool determines if game continues or ends after that inning
     }
+    
     // every time the level is loaded, method is called
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
