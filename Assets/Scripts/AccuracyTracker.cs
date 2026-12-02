@@ -8,11 +8,15 @@ public class AccuracyTracker : MonoBehaviour
     
     // consideration for future: should they change based on BPM? if so, how significantly?
     // times are in seconds 
-    private double goodHitInterval = 0.20; 
-    private double greatHitInterval = 0.10;
+    private double goodHitInterval = 0.18; 
+    private double greatHitInterval = 0.08;
 
     [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
+    [SerializeField] private AudioClip strikeClip;
+    [SerializeField] private AudioClip singleClip;
+    [SerializeField] private AudioClip homeRunClip;
+
     public bool DetermineAccuracy(double inputTime, double targetBeatTime, bool batterSwinging)
     {
         // determine how far they were to the intended beat
@@ -42,6 +46,7 @@ public class AccuracyTracker : MonoBehaviour
         // update pitcher/batter data
         playerData.UpdateAccuracy(accuracy);
         popup.AccuracyPopup(accuracy);
+        TriggerSFX(accuracy);
 
         if (playerData.GetPlayerMissCount() >= 3)
         {
@@ -51,6 +56,30 @@ public class AccuracyTracker : MonoBehaviour
         }
 
         return false;
+    }
+
+    private void TriggerSFX(Accuracy accuracy)
+    {
+        if (AudioManager.Instance == null) return;
+
+        AudioClip sound;
+        switch (accuracy)
+        {
+            case Accuracy.Strike:
+                sound = strikeClip;
+                break;
+            case Accuracy.Single:
+                sound = singleClip;
+                break;
+            case Accuracy.HomeRun:
+                sound = homeRunClip;
+                break;
+            default:
+                print("unrecognized accuracy");
+                return;
+        }
+
+        AudioManager.Instance.PlayBatterSoundEffect(sound);
     }
     
 }

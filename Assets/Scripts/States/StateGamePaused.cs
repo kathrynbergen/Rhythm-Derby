@@ -4,17 +4,16 @@ using UnityEngine.InputSystem;
 public class StateGamePaused : GameState
 {
     private UnityEngine.InputSystem.PlayerInput playerInput;
-    private PauseScreenButton pauseScreen;
+    private Canvas pauseScreenCanvas;
 
     public StateGamePaused(GameManager manager) : base(manager) { }
 
     public override void OnMyStateEntered()
     {
-        pauseScreen = Object.FindFirstObjectByType<PauseScreenButton>();
+        pauseScreenCanvas = FindPauseScreenCanvas();
         playerInput = Object.FindFirstObjectByType<UnityEngine.InputSystem.PlayerInput>();
 
-        if (pauseScreen != null && pauseScreen.PauseScreenCanvas != null)
-            pauseScreen.PauseScreenCanvas.enabled = true; // show pause buttons
+        if (pauseScreenCanvas != null) pauseScreenCanvas.enabled = true; // show pause buttons
         SetGameplayInputsEnabled(false); // disables pitcher/batter inputs
 
         Time.timeScale = 0; // freeze time
@@ -23,17 +22,26 @@ public class StateGamePaused : GameState
 
     public override void OnMyStateExited()
     {
-        if (pauseScreen != null && pauseScreen.PauseScreenCanvas != null)
-            pauseScreen.PauseScreenCanvas.enabled = false; // hide pause buttons
+        if (pauseScreenCanvas != null) pauseScreenCanvas.enabled = false; // hide pause buttons
         SetGameplayInputsEnabled(true); // enable pitcher/batter inputs
-
-        // Clear scene-owned references so this persistent state can't retain
-        // objects from an unloaded game scene.
-        pauseScreen = null;
+        
+        pauseScreenCanvas = null;
         playerInput = null;
 
         Time.timeScale = 1; // continue time
         AudioListener.pause = false; //unpauses all audio
+    }
+
+    private static Canvas FindPauseScreenCanvas()
+    {
+        foreach (Canvas canvas in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (canvas.name == "PauseScreen-Canvas")
+                return canvas;
+        }
+
+        Debug.LogError("PauseScreen-Canvas was not found in the loaded scene.");
+        return null;
     }
 
     private void SetGameplayInputsEnabled(bool enabled)

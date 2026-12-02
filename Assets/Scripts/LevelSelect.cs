@@ -74,6 +74,17 @@ public class MainMenuButtons : MonoBehaviour
         leaderboardPanel.SetActive(true);
     }
 
+    public void OnClickBackLeaderboard()
+    {
+        if (leaderboardPanel == null)
+        {
+            Debug.LogError("Cannot hide leaderboard: Leaderboard-Panel was not found.");
+            return;
+        }
+        
+        leaderboardPanel.SetActive(false);
+    }
+
     private void PopulateLeaderboard()
     {
         List<LeaderboardJson.Entry> entries = LeaderboardJson.ReadEntries();
