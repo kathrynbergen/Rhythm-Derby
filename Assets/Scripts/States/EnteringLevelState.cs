@@ -4,6 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class EnteringLevelState : GameState
 {
+    private double FirstHalfFirstInningMetronomeOffset = 0.2586; // matches metronome with the song
+    private double OtherHalvesMetronomeOffset = 0.517-0.15; // bug fix mismatch after first play
+
     private bool levelSetupComplete;
     private bool loadGameScene;
 
@@ -70,7 +73,11 @@ public class EnteringLevelState : GameState
         tempoManager.UpdateBPM(levelData.BPM);
         double startTime = AudioSettings.dspTime + 0.1;
         AudioManager.Instance.PlayMusic(levelData.Music, startTime);
-        tempoManager.StartMetronome(startTime);
+        
+        // offsets to match metronome with audio - synced differently after first play
+        double metronomeOffset = gameManager.PlayedAtLeastOnce ? OtherHalvesMetronomeOffset : FirstHalfFirstInningMetronomeOffset;
+        gameManager.MarkCountIntoLevelStarted();
+        tempoManager.StartMetronome(startTime + metronomeOffset);
 
         GameUI.StartCountInSequence();
         yield return new WaitForSeconds(3.25f);

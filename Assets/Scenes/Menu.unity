@@ -1511,7 +1511,7 @@ MonoBehaviour:
   audioSource: {fileID: 812027499}
   batterSoundEffectAudioSource: {fileID: 1576225274}
   pitcherSoundEffectAudioSource: {fileID: 900001003}
-  menuMusic: {fileID: 8300000, guid: 063a637fa4cfdf54897202e7e62c0c35, type: 3}
+  menuMusic: {fileID: 8300000, guid: b3eb5e662faa49045a7a326411b503ec, type: 3}
 --- !u!4 &812027498
 Transform:
   m_ObjectHideFlags: 0

@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     private LevelData currentLevelData;
     private int inningsToPlay = 1;
     private int completedInnings;
+    public bool PlayedAtLeastOnce { get; private set; } // used for metronome delay bug fix
     
     private Canvas selectInningsCanvas;
 
@@ -80,6 +81,7 @@ public class GameManager : MonoBehaviour
         // set/reset levelData (holds song, BPM, etc) and completed inning count
         currentLevelData = levelData;
         completedInnings = 0;
+        PlayedAtLeastOnce = false;
         // enter the start of the level state (count-in)
         ChangeState(new EnteringLevelState(this));
     }
@@ -113,4 +115,10 @@ public class GameManager : MonoBehaviour
         }
     }
     public LevelData CurrentLevelData => currentLevelData;
+    public int CompletedInnings => completedInnings;
+
+    public void MarkCountIntoLevelStarted()
+    {
+        PlayedAtLeastOnce = true;
+    }
 }
