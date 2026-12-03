@@ -6,6 +6,7 @@ public class PopUpSequences : MonoBehaviour
 {
     [SerializeField] private PlayerData playerData;
     private bool isChangeSides = false;
+    private int activePopupCount = 0;
 
     private TextMeshProUGUI InningText;
     private TextMeshProUGUI P1Text;
@@ -36,11 +37,15 @@ public class PopUpSequences : MonoBehaviour
     {
         StopAllCoroutines();
         isChangeSides = false;
+        activePopupCount = 0;
         StartCoroutine(CountInSequence());
     }
 
     private IEnumerator CountInSequence()
     {
+        activePopupCount++; 
+        SetTextEnabled(false);
+        
         // count-in pops up on screen over everything same as the strike/hit/home run popups
         TMP_Text countText = FindText("ChangeSides-Text");
         if (countText == null)
@@ -50,7 +55,7 @@ public class PopUpSequences : MonoBehaviour
         }
 
         // setup for popup
-        SetTextEnabled(false);
+        //SetTextEnabled(false);
         string originalText = countText.text;
         enablePopUpText(countText);
 
@@ -67,11 +72,18 @@ public class PopUpSequences : MonoBehaviour
         // reset to normal display
         disablePopUpText(countText);
         countText.text = originalText;
-        SetTextEnabled(true);
+        
+        activePopupCount--;
+        if (activePopupCount <= 0)
+        {
+            activePopupCount = 0;
+            SetTextEnabled(true);
+        }
     }
 
     private IEnumerator PopupSequence(TMP_Text PopupTextToShow)
     {
+        activePopupCount++;
         SetTextEnabled(false);
         
         enablePopUpText(PopupTextToShow);
@@ -94,7 +106,12 @@ public class PopUpSequences : MonoBehaviour
         }
         disablePopUpText(PopupTextToShow);
         
-        SetTextEnabled(true);
+        activePopupCount--;
+        if (activePopupCount <= 0)
+        {
+            activePopupCount = 0;
+            SetTextEnabled(true);
+        }
     }
 
     private void enablePopUpText(TMP_Text PopupTextToShow)
