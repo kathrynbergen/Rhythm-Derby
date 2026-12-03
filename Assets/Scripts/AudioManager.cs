@@ -11,11 +11,13 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource batterSoundEffectAudioSource;
     [SerializeField] private AudioSource pitcherSoundEffectAudioSource;
     [SerializeField] private AudioSource buttonClickAudioSource;
+    [SerializeField] private AudioSource endGameAudioSource;
     
     [Header("music/sound effects")]
     [SerializeField] private AudioClip menuMusic;
     [SerializeField] private AudioClip confirmButtonClickAudio;
     [SerializeField] private AudioClip backButtonClickAudio;
+    [SerializeField] private AudioClip endGameAudio;
 
     private Coroutine songEnd = null;
 
@@ -72,6 +74,12 @@ public class AudioManager : MonoBehaviour
     {
         if (buttonClickAudioSource == null || backButtonClickAudio == null) return;
         buttonClickAudioSource.PlayOneShot(backButtonClickAudio);
+    }
+
+    public void PlayEndGameSoundEffect()
+    {
+        if (endGameAudioSource == null || endGameAudio == null) return;
+        endGameAudioSource.PlayOneShot(endGameAudio);
     }
     
     // for playing any music (menu music, lose/win music, etc)

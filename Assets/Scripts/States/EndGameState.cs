@@ -56,14 +56,14 @@ public class EndGameState : GameState
 
     private void GameOver()
     {
+        // update endgame ui
         PlayerData data = Object.FindFirstObjectByType<PlayerData>();
         if (data != null)
         {
             float playerOneAccuracy = data.GetPlayerOneAccuracy();
             float playerTwoAccuracy = data.GetPlayerTwoAccuracy();
-            GameUI.ShowFinalResults(data.GetPlayerOneAccuracyPercent(), data.GetPlayerTwoAccuracyPercent(),
-                data.GetPlayerOneHighestCombo(), data.GetPlayerTwoHighestCombo(),
-                playerOneAccuracy > playerTwoAccuracy, Mathf.Approximately(playerOneAccuracy, playerTwoAccuracy));
+            GameUI.ShowFinalResults(data.GetPlayerOneAccuracyPercent(), data.GetPlayerTwoAccuracyPercent(), data.GetPlayerOneHighestCombo(), 
+                data.GetPlayerTwoHighestCombo(), playerOneAccuracy > playerTwoAccuracy, Mathf.Approximately(playerOneAccuracy, playerTwoAccuracy));
         }
 
         if (endGameCanvas == null)
@@ -83,8 +83,11 @@ public class EndGameState : GameState
         }
 
         endGameCanvas.enabled = true;
+        
+        // stop game music and play sound effect
         if (AudioManager.Instance != null) AudioManager.Instance.StopMusic();
         TempoManager tempoManager = Object.FindFirstObjectByType<TempoManager>();
         if (tempoManager != null) tempoManager.StopMetronome();
+        AudioManager.Instance.PlayEndGameSoundEffect();
     }
 }
