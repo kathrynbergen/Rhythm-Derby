@@ -10,7 +10,8 @@ public class SaveButton : MonoBehaviour
         // check for invalid inputs
         if (p2TextInput == null)
         {
-            Debug.LogError("text Input is null");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
+            print("text Input is null");
             return;
         }
         
@@ -18,7 +19,8 @@ public class SaveButton : MonoBehaviour
         
         if (string.IsNullOrWhiteSpace(playerName))
         {
-            Debug.LogWarning("name is invalid");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
+            print("name is invalid");
             return;
         }
 
@@ -26,13 +28,15 @@ public class SaveButton : MonoBehaviour
         PlayerData playerData = FindFirstObjectByType<PlayerData>();
         if (playerData == null)
         {
-            Debug.LogError("PlayerData not found");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
+            print("PlayerData not found");
             return;
         }
 
         // save entry
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         LeaderboardJson.AddEntry(playerName, playerData.GetPlayerTwoHighestCombo(), playerData.GetPlayerTwoAccuracyPercent());
-        Debug.Log("saved to: " + LeaderboardJson.FilePath);
+        print("saved to: " + LeaderboardJson.FilePath);
     }
     public void OnP1SaveButtonClicked()
     {
@@ -40,6 +44,7 @@ public class SaveButton : MonoBehaviour
         if (p1TextInput == null)
         {
             Debug.LogError("text Input is null");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
             return;
         }
         
@@ -47,7 +52,8 @@ public class SaveButton : MonoBehaviour
         
         if (string.IsNullOrWhiteSpace(playerName))
         {
-            Debug.LogWarning("name is invalid");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
+            print("name is invalid");
             return;
         }
 
@@ -55,12 +61,14 @@ public class SaveButton : MonoBehaviour
         PlayerData playerData = FindFirstObjectByType<PlayerData>();
         if (playerData == null)
         {
-            Debug.LogError("PlayerData not found");
+            AudioManager.Instance.PlayBackButtonSoundEffect();
+            print("PlayerData not found");
             return;
         }
 
         // save entry
         LeaderboardJson.AddEntry(playerName, playerData.GetPlayerOneHighestCombo(), playerData.GetPlayerOneAccuracyPercent());
-        Debug.Log("saved to: " + LeaderboardJson.FilePath);
+        print("saved to: " + LeaderboardJson.FilePath);
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
     }
 }

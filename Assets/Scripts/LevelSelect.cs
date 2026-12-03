@@ -27,6 +27,7 @@ public class MainMenuButtons : MonoBehaviour
 
     public void OnClickStartGame()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         // hide menu canvas
         mainMenuCanvas.enabled = false;
         // show selection canvas
@@ -35,6 +36,7 @@ public class MainMenuButtons : MonoBehaviour
     
     public void OnBackButtonClick()
     {
+        AudioManager.Instance.PlayBackButtonSoundEffect();
         // hide selection canvas
         mainMenuCanvas.enabled = true;
         // show menu canvas
@@ -42,18 +44,21 @@ public class MainMenuButtons : MonoBehaviour
     }
     public void OnClickStartOneInningGame()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         GameManager.Instance.SetInningsToPlay(1);
         StartLevel(testLevelData); // passes in the song that is played
     }
 
     public void OnClickStartTwoInningsGame()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         GameManager.Instance.SetInningsToPlay(2);
         StartLevel(testLevelData);
     }
 
     public void OnClickStartThreeInningsGame()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         GameManager.Instance.SetInningsToPlay(3);
         StartLevel(testLevelData);
     }
@@ -64,6 +69,7 @@ public class MainMenuButtons : MonoBehaviour
     
     public void OnClickLeaderboard()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         if (leaderboardPanel == null)
         {
             Debug.LogError("Cannot show leaderboard: Leaderboard-Panel was not found.");
@@ -76,6 +82,7 @@ public class MainMenuButtons : MonoBehaviour
 
     public void OnClickBackLeaderboard()
     {
+        AudioManager.Instance.PlayBackButtonSoundEffect();
         if (leaderboardPanel == null)
         {
             Debug.LogError("Cannot hide leaderboard: Leaderboard-Panel was not found.");

@@ -13,6 +13,7 @@ public class PauseScreenButton : MonoBehaviour
 
     public void OnClickResumeButton()
     {
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
     }
 
@@ -21,6 +22,7 @@ public class PauseScreenButton : MonoBehaviour
         GameManager gameManager = GameManager.Instance;
         if (gameManager == null || gameManager.CurrentLevelData == null)
         {
+            AudioManager.Instance.PlayBackButtonSoundEffect();
             print("failed to restart");
             return;
         }
@@ -34,12 +36,15 @@ public class PauseScreenButton : MonoBehaviour
             foreach (TMP_InputField inputField in endGameCanvas.GetComponentsInChildren<TMP_InputField>(true)) inputField.text = string.Empty;
         }
 
+        // confirm sound effect
+        AudioManager.Instance.PlayConfirmButtonSoundEffect();
         // start new level
         gameManager.RequestLevelStart(gameManager.CurrentLevelData);
     }
 
     public void OnClickReturnToMenuButton()
     {
+        AudioManager.Instance.PlayBackButtonSoundEffect();
         if (AudioManager.Instance!=null) AudioManager.Instance.StopMusic(); // pause music
         if (GameManager.Instance!=null) GameManager.Instance.ChangeState(GameManager.Instance.PlayingState);
 

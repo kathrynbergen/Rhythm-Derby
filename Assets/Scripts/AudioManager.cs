@@ -6,10 +6,16 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get;  private set; }
     
+    [Header("Audio Sources")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioSource batterSoundEffectAudioSource;
     [SerializeField] private AudioSource pitcherSoundEffectAudioSource;
+    [SerializeField] private AudioSource buttonClickAudioSource;
+    
+    [Header("music/sound effects")]
     [SerializeField] private AudioClip menuMusic;
+    [SerializeField] private AudioClip confirmButtonClickAudio;
+    [SerializeField] private AudioClip backButtonClickAudio;
 
     private Coroutine songEnd = null;
 
@@ -54,6 +60,18 @@ public class AudioManager : MonoBehaviour
     {
         if (pitcherSoundEffectAudioSource == null || sfx == null) return;
         pitcherSoundEffectAudioSource.PlayOneShot(sfx);
+    }
+
+    public void PlayConfirmButtonSoundEffect()
+    {
+        if (buttonClickAudioSource == null || confirmButtonClickAudio == null) return;
+        buttonClickAudioSource.PlayOneShot(confirmButtonClickAudio);
+    }
+
+    public void PlayBackButtonSoundEffect()
+    {
+        if (buttonClickAudioSource == null || backButtonClickAudio == null) return;
+        buttonClickAudioSource.PlayOneShot(backButtonClickAudio);
     }
     
     // for playing any music (menu music, lose/win music, etc)
