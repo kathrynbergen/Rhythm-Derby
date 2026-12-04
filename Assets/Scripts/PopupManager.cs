@@ -41,11 +41,11 @@ public class PopupManager : MonoBehaviour
         if (isFirstHalfOfInning)
         {
             FindText("PlayerOne-Text").text = "Player One (J) is currently BATTING.";
-            FindText("PlayerTwo-Text").text = "Player Two (F) is currently PITCHING.";
+            FindText("PlayerTwo-Text").text = "Player Two (F,D) is currently PITCHING.";
         }
         else
         {
-            FindText("PlayerOne-Text").text = "Player One (J) is currently PITCHING.";
+            FindText("PlayerOne-Text").text = "Player One (J,K) is currently PITCHING.";
             FindText("PlayerTwo-Text").text = "Player Two (F) is currently BATTING.";
         }
 

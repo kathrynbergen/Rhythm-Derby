@@ -7960,7 +7960,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1420871087
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7970,14 +7970,14 @@ RectTransform:
   m_GameObject: {fileID: 1420871086}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.66, y: 5.23, z: 1.36}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 2.38, y: 3.281797, z: 1.264375}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 2012439063}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: -111.12, y: -270.04}
+  m_AnchoredPosition: {x: -126.03, y: -902.4}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1420871088
@@ -8002,14 +8002,14 @@ MonoBehaviour:
       m_Calls: []
   m_text: CHANGE SIDES
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 600f4a576b3e215449f95e7679a71297, type: 2}
-  m_sharedMaterial: {fileID: -8382824318420037201, guid: 600f4a576b3e215449f95e7679a71297, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: fac580bde89382c4cb49f1b562f6483e, type: 2}
+  m_sharedMaterial: {fileID: -707667564773701285, guid: fac580bde89382c4cb49f1b562f6483e, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4284243149
+    rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9602,7 +9602,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Player One (J) is currently PITCHING.
+  m_text: Player One (J,K) is currently PITCHING.
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4dff83c0f805c2a448cfdec855e385b8, type: 2}
   m_sharedMaterial: {fileID: 21823864855513162, guid: 4dff83c0f805c2a448cfdec855e385b8, type: 2}

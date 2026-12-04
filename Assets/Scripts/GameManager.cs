@@ -109,6 +109,7 @@ public class GameManager : MonoBehaviour
             if (CurrentState is EnteringLevelState enteringLevelState) enteringLevelState.SetupLoadedLevel();
         } else if (scene.name == "Menu")
         {
+            PlayedAtLeastOnce = false;
             if (selectInningsCanvas == null)
             {
                 selectInningsCanvas = GameObject.Find("SelectInnings-Canvas").GetComponent<Canvas>();

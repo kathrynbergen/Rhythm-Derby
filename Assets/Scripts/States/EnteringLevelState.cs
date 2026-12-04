@@ -4,7 +4,7 @@ using UnityEngine.SceneManagement;
 
 public class EnteringLevelState : GameState
 {
-    private double FirstHalfFirstInningMetronomeOffset = 0; // matches metronome with the song
+    private double FirstHalfFirstInningMetronomeOffset = 0.40; // matches metronome with the song
     private double OtherHalvesMetronomeOffset = 0.40; // bug fix mismatch after first play
     //CHANGE THIS FOR SONG TO FIX DELAY, THIS IS FOR COPYRIGHT FREE SONG
 
@@ -72,7 +72,7 @@ public class EnteringLevelState : GameState
 
         tempoManager.ResetForNewRun();
         tempoManager.UpdateBPM(levelData.BPM);
-        double startTime = AudioSettings.dspTime + 0.1;
+        double startTime = AudioSettings.dspTime + 0.5;
         AudioManager.Instance.PlayMusic(levelData.Music, startTime);
         
         // offsets to match metronome with audio - synced differently after first play

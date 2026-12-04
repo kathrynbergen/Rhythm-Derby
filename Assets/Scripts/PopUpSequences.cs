@@ -55,14 +55,14 @@ public class PopUpSequences : MonoBehaviour
         enablePopUpText(countText);
 
         // count-in
-        countText.text = "3...";
-        yield return new WaitForSeconds(1f);
-        countText.text = "2...";
-        yield return new WaitForSeconds(1f);
-        countText.text = "1...";
-        yield return new WaitForSeconds(1f);
-        countText.text = "Go!";
-        yield return new WaitForSeconds(0.5f);
+        countText.text = "READY...";
+        yield return new WaitForSeconds(1.2f);
+        countText.text = "SET...";
+        yield return new WaitForSeconds(1.0f);
+        countText.text = "BATTER...";
+        yield return new WaitForSeconds(0.6f);
+        countText.text = "UP!!!";
+        yield return new WaitForSeconds(0.4f);
 
         // reset to normal display
         disablePopUpText(countText);
