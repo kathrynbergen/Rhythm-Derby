@@ -4,8 +4,9 @@ using UnityEngine.SceneManagement;
 
 public class EnteringLevelState : GameState
 {
-    private double FirstHalfFirstInningMetronomeOffset = 0.26; // matches metronome with the song
-    private double OtherHalvesMetronomeOffset = 0.33; // bug fix mismatch after first play
+    private double FirstHalfFirstInningMetronomeOffset = 0; // matches metronome with the song
+    private double OtherHalvesMetronomeOffset = 0.40; // bug fix mismatch after first play
+    //CHANGE THIS FOR SONG TO FIX DELAY, THIS IS FOR COPYRIGHT FREE SONG
 
     private bool levelSetupComplete;
     private bool loadGameScene;

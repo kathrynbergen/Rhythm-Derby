@@ -7,6 +7,9 @@ public class PitcherSpriteAnimator : SpriteAnimator
     [SerializeField] private Sprite blueWindupSprite;
     [SerializeField] private Sprite blueThrowingSprite;
     
+    [SerializeField] private Sprite blueLongWindupSprite;
+    [SerializeField] private Sprite redLongWindupSprite;
+
 
     public void ChangeToWindupSprite()
     {
@@ -17,6 +20,18 @@ public class PitcherSpriteAnimator : SpriteAnimator
         else 
         {
             SpriteRenderer.sprite = blueWindupSprite;
+        }
+    }
+    
+    public void ChangeToLongWindupSprite()
+    {
+        if (isRed)
+        {
+            SpriteRenderer.sprite = redLongWindupSprite;
+        }
+        else 
+        {
+            SpriteRenderer.sprite = blueLongWindupSprite;
         }
     }
     

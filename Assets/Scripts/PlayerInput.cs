@@ -13,10 +13,12 @@ public class PlayerInput : MonoBehaviour
 
     private bool didBatterSwingWhenPitcherInput = false;
     private bool isBatterSwinging = false;
+    private bool didBatterSwingThisPitch = false;
     
     [SerializeField] private AudioClip pitcherWindupClip;
     [SerializeField] private AudioClip pitcherThrowClip;
-
+    [SerializeField] private AudioClip pitcherLongWindupClip;
+    
     private bool isPitcherAllowedInput = true;
     private bool isBatterAllowedInput = true;
     private int[] beatPattern;
@@ -76,17 +78,45 @@ public class PlayerInput : MonoBehaviour
         }
     }
     
+    public void PlayerOneAlternatePitchInput(InputAction.CallbackContext context)
+    {
+        if (!context.performed || InputsAreLocked()) return;
+
+        PlayerData data = FindPlayerData();
+        if (data == null) return;
+
+        if (data.PlayerOneIsPitching)
+        {
+            if (!isPitcherAllowedInput) return;
+            isPitcherAllowedInput = false;
+            StartAltPitch();
+        }
+    }
+    
     // can eventually take a parameter for the input type (ex. pressing j vs k correlates to pattern 1 vs 2)
     // from the player to determine which beat pattern should be returned
     private int[] determinePitcherBeatPattern(int currentBeat)
     {
-        int [] beatPattern = new int[4];
+        int [] beatPattern = new int[3];
         
         //pattern 1: one beat to pitch, one beat to react
         beatPattern[0] = currentBeat; // windup
         beatPattern[1] = currentBeat + 1; // throw (batter hits here)
         beatPattern[2] = currentBeat + 2; // back to idle
         //beatPattern[3] = currentBeat + 3; //can input again
+        
+        return beatPattern;
+    }
+    
+    private int[] determinePitcherLongWindupBeatPattern(int currentBeat)
+    {
+        int [] beatPattern = new int[4];
+        
+        //pattern 1: one beat to pitch, one beat to react
+        beatPattern[0] = currentBeat; // windup
+        beatPattern[1] = currentBeat + 1; // stay wound up
+        beatPattern[2] = currentBeat + 2; // throw (batter hits here)
+        beatPattern[3] = currentBeat + 3; //can input again
         
         return beatPattern;
     }
@@ -112,6 +142,21 @@ public class PlayerInput : MonoBehaviour
             StartPitch();
         }
     }
+    
+    public void PlayerTwoAlternatePitchInput(InputAction.CallbackContext context)
+    {
+        if (!context.performed || InputsAreLocked()) return;
+
+        PlayerData data = FindPlayerData();
+        if (data == null) return;
+
+        if (!data.PlayerOneIsPitching)
+        {
+            if (!isPitcherAllowedInput) return;
+            isPitcherAllowedInput = false;
+            StartAltPitch();
+        }
+    }
 
     private void StartPitch()
     {
@@ -121,6 +166,16 @@ public class PlayerInput : MonoBehaviour
         beatPattern = determinePitcherBeatPattern(currentBeat);
         targetSwingBeat = beatPattern[1];
         StartCoroutine(AnimatePitch(beatPattern[0], beatPattern[1], beatPattern[2]));
+    }
+    
+    private void StartAltPitch()
+    {
+        int currentBeat = accuracySnapper.SnapToClosestBeat(tempoManager.GetSongTime());
+        print("intended beat: " + currentBeat);
+
+        beatPattern = determinePitcherLongWindupBeatPattern(currentBeat);
+        targetSwingBeat = beatPattern[2];
+        StartCoroutine(AnimateAltPitch(beatPattern[0], beatPattern[1], beatPattern[2], beatPattern[3]));
     }
 
     private void StartSwing()
@@ -147,6 +202,37 @@ public class PlayerInput : MonoBehaviour
         yield return WaitUntilBeat(windupBeat);
         Pitcher.ChangeToWindupSprite(); // pitcher: windup
         AudioManager.Instance.PlayPitcherSoundEffect(pitcherWindupClip);
+
+        yield return WaitUntilBeat(throwBeat);
+        Pitcher.ChangeToThrowingSprite(); // pitcher: throw
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherThrowClip);
+        
+        Ball.Appear();
+
+        yield return new WaitForSeconds(0.05f);
+
+        Ball.Vanish();
+
+        yield return WaitUntilBeat(idleBeat);
+        Pitcher.ChangeToIdleSprite(); // pitcher: back to idle
+        
+        //yield return WaitUntilBeat(inputAllowedBeat);
+        isPitcherAllowedInput = true;
+
+        if (!isBatterSwinging)
+        {
+            //input time is redundant here, only checking to see if batter swung
+            accuracyTracker.DetermineAccuracy(0,0, false);
+        }
+    }
+    
+    private IEnumerator AnimateAltPitch(int windupBeat, int stayWoundBeat, int throwBeat, int idleBeat)
+    {
+        yield return WaitUntilBeat(windupBeat);
+        Pitcher.ChangeToLongWindupSprite(); // pitcher: windup
+        AudioManager.Instance.PlayPitcherSoundEffect(pitcherLongWindupClip);
+        
+        yield return WaitUntilBeat(stayWoundBeat); //wait a beat
 
         yield return WaitUntilBeat(throwBeat);
         Pitcher.ChangeToThrowingSprite(); // pitcher: throw

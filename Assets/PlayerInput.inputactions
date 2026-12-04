@@ -17,6 +17,26 @@
                     "priority": 0
                 },
                 {
+                    "name": "LongPitchRight",
+                    "type": "Button",
+                    "id": "cd474e57-0bbb-4d84-9ba7-02d1c361c4cf",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "LongPitchLeft",
+                    "type": "Button",
+                    "id": "ff53c986-6ee3-40e6-8436-3cef40ce5be7",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Swing",
                     "type": "Button",
                     "id": "a6f9c561-576c-4e4c-a3e4-e40697e6dcca",
@@ -57,6 +77,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pitch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e66fc9cd-88bd-46d3-9cd9-489e9f5a2900",
+                    "path": "<Keyboard>/k",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LongPitchRight",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2197f409-ddde-4cea-bf87-2a7a151224d8",
+                    "path": "<Keyboard>/d",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LongPitchLeft",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

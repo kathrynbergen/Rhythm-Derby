@@ -77,12 +77,14 @@ public class GameManager : MonoBehaviour
             Debug.LogError("Cannot start a level without LevelData.");
             return;
         }
+        
 
         // set/reset levelData (holds song, BPM, etc) and completed inning count
         currentLevelData = levelData;
         completedInnings = 0;
         PlayedAtLeastOnce = false;
         // enter the start of the level state (count-in)
+        Debug.Log("Requesting Level Start. PlayedAtLeastOnce was: " + PlayedAtLeastOnce);
         ChangeState(new EnteringLevelState(this));
     }
 
@@ -120,5 +122,10 @@ public class GameManager : MonoBehaviour
     public void MarkCountIntoLevelStarted()
     {
         PlayedAtLeastOnce = true;
+    }
+    
+    public int getCompletedInnings()
+    {
+        return completedInnings = 0;
     }
 }

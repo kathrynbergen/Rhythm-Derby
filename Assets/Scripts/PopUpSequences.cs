@@ -6,6 +6,7 @@ public class PopUpSequences : MonoBehaviour
 {
     [SerializeField] private PlayerData playerData;
     private bool isChangeSides = false;
+    private bool isInCountIn = false;
     private int activePopupCount = 0;
 
     private TextMeshProUGUI InningText;
@@ -23,20 +24,12 @@ public class PopUpSequences : MonoBehaviour
     
     public void StartPopUpSequence(TMP_Text PopupText)
     {
-        //IF STRIKE THREE, USE CHANGESIDE TEXT INSTEAD OF STRIKE
-        if (playerData.GetPlayerMissCount() == 3)
-        {
-            PopupText = FindText("ChangeSides-Text");
-            isChangeSides = true;
-        }
-
         StartCoroutine(PopupSequence(PopupText));
     }
 
     public void StartCountInSequence()
     {
-        StopAllCoroutines();
-        isChangeSides = false;
+        disableAllPopups();
         activePopupCount = 0;
         StartCoroutine(CountInSequence());
     }
@@ -44,6 +37,8 @@ public class PopUpSequences : MonoBehaviour
     private IEnumerator CountInSequence()
     {
         activePopupCount++; 
+        disableAllPopups();
+        isInCountIn = true;
         SetTextEnabled(false);
         
         // count-in pops up on screen over everything same as the strike/hit/home run popups
@@ -79,6 +74,7 @@ public class PopUpSequences : MonoBehaviour
             activePopupCount = 0;
             SetTextEnabled(true);
         }
+        isInCountIn = false;
     }
 
     private IEnumerator PopupSequence(TMP_Text PopupTextToShow)
@@ -95,22 +91,17 @@ public class PopUpSequences : MonoBehaviour
         disablePopUpText(PopupTextToShow);
         yield return new WaitForSeconds(0.1f);
         enablePopUpText(PopupTextToShow);
-        if (isChangeSides)
-        {
-            yield return new WaitForSeconds(2f);
-            isChangeSides = false;
-        }
-        else
-        {
-            yield return new WaitForSeconds(0.75f);
-        }
+        yield return new WaitForSeconds(0.75f);
         disablePopUpText(PopupTextToShow);
         
         activePopupCount--;
         if (activePopupCount <= 0)
         {
             activePopupCount = 0;
-            SetTextEnabled(true);
+            if (!isInCountIn)
+            {
+                SetTextEnabled(true);
+            }
         }
     }
 
@@ -132,6 +123,14 @@ public class PopUpSequences : MonoBehaviour
         P1Text.enabled = enableToggle;
         P2Text.enabled = enableToggle;
         StrikesText.enabled = enableToggle;
+    }
+    
+    private void disableAllPopups()
+    {
+        InningText.enabled = false;
+        P1Text.enabled = false;
+        P2Text.enabled = false;
+        StrikesText.enabled = false;
     }
     
     //???

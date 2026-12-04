@@ -9,8 +9,8 @@ public class AccuracyTracker : MonoBehaviour
     
     // consideration for future: should they change based on BPM? if so, how significantly?
     // times are in seconds 
-    private double goodHitInterval = 0.16; 
-    private double greatHitInterval = 0.06;
+    private double goodHitInterval = 0.07; 
+    private double greatHitInterval = 0.02;
 
     [SerializeField] private CrowdAnimate crowd;
     [SerializeField] private PlayerData playerData;
